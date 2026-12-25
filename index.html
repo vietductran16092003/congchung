@@ -1,78 +1,363 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#27272a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tncc-v1-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231f3a8a%22%2F%3E%3Cg%20transform%3D%22translate(4%203.5)%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2013V8.5C14%207%2015%207%2015%205a3%203%200%200%200-6%200c0%202%201%202%201%203.5V13%22%2F%3E%3Cpath%20d%3D%22M20%2015.5a2.5%202.5%200%200%200-2.5-2.5h-11A2.5%202.5%200%200%200%204%2015.5V17a1%201%200%200%200%201%201h14a1%201%200%200%200%201-1z%22%2F%3E%3Cpath%20d%3D%22M5%2022h14%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <title>Trắc nghiệm công chứng</title>
 <style>
-:root{--g:#157f3b;--gb:#dcf5e3;--r:#c42b1c;--rb:#fde3e0;--line:#d9dee5;--ink:#1d2430;--mut:#5d6776}
+:root{
+--bg:#f4f4f5;--surface:#fff;--ink:#18181b;--mut:#52525b;--line:#e4e4e7;
+--p:#1f3a8a;--p-soft:#eef1f8;--serif:"Be Vietnam Pro",system-ui,sans-serif;
+--ok:#0f7a43;--ok-soft:#dcf6e8;--no:#c22d2d;--no-soft:#fde6e6;--warn:#8a5a00;
+--r:8px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:#f2f4f7;color:var(--ink)}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px}
-h1{font-size:16px;margin:0 0 4px}
-#total{font-size:20px;font-weight:700}#total b{color:var(--g)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
+svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--ink)}
+.hwrap{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+h1{font:700 18px/1.3 var(--serif);margin:0}
 .sub{color:var(--mut);font-size:13px}
-main{max-width:960px;margin:0 auto;padding:12px}
-.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 10px}
-button.on{background:#1f4e99;border-color:#1f4e99;color:#fff}
-button small{display:block;font-size:11px;opacity:.8}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px}
-#grid button{padding:4px 0;font-size:13px}
-#grid .ok{background:var(--g);border-color:var(--g);color:#fff}
-#grid .no{background:var(--r);border-color:var(--r);color:#fff}
-#grid .na{border-style:dashed;color:var(--mut)}
-.q{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;margin-bottom:14px;scroll-margin-top:120px}
-.q.ok{border-color:var(--g)}.q.no{border-color:var(--r)}
+#totalsub{font-size:12px}
+#total{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+#total b{font-size:18px;color:var(--ink)}
+.hbar{height:3px;background:transparent}
+.hbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--p);transition:transform .7s var(--ease)}
+
+main{max-width:980px;margin:0 auto;padding:18px 16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:none}
+h2{font:700 16px/1.4 var(--serif);margin:0 0 10px}
+#exam{scroll-margin-top:80px}
+
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .18s,border-color .18s,color .18s}
+button:hover{border-color:#71717a}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+button.ghost-danger{color:var(--no)}button.ghost-danger:hover{background:var(--no-soft);border-color:#f3b4b4}
+button.primary{background:var(--p);border-color:transparent;color:#fff}
+
+/* đầu trang */
+#top{padding:0}
+.score{padding:16px 18px}
+.meter{height:6px;background:#e4e4e7;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width 1s var(--ease)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;font-size:13px;color:var(--mut)}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+#startbox{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px 18px}
+#startbox h2{margin:0}
+button.start{background:#fbbf24;border-color:#fbbf24;color:#301c00;font-weight:700;padding:10px 18px}
+button.start:hover{background:#f5b014;border-color:#f5b014}
+/* vòng điểm của bài kiểm tra */
+.ring{position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .tr{stroke:#e4e4e7}
+.ring .val{stroke:var(--p);stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset 1s var(--ease)}
+.ring .val.zero{opacity:0}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--serif);font-weight:700}
+
+/* chọn tệp, mã đề */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{flex-direction:column;align-items:stretch;gap:2px;min-width:104px;text-align:left;line-height:1.3;padding:9px 12px}
+.tabs button small{font-size:11px;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
+.tabs .bar{display:block;height:4px;border-radius:4px;background:#e4e4e7;overflow:hidden;margin-top:4px}
+.tabs .bar i{display:block;height:100%;background:var(--ok)}
+.tabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+.tabs button.on small{color:#fff}
+.tabs button.on .bar{background:rgba(255,255,255,.3)}.tabs button.on .bar i{background:#fff}
+#exams button{min-width:86px}
+.lbl{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--mut)}
+
+/* bảng số câu */
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.ngrid button{min-height:40px;padding:0;font-size:13px;border-radius:4px;font-variant-numeric:tabular-nums}
+.ngrid .ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ngrid .no{background:var(--no);border-color:var(--no);color:#fff}
+.ngrid .na{border-style:dashed;color:var(--mut)}
+.ngrid .did{background:var(--p);border-color:var(--p);color:#fff}
+.ngrid .here{outline:3px solid #f59e0b;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}
+.row .grp{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.seg button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:6px 4px;color:var(--mut)}
+.seg button[aria-pressed="true"]{border-bottom-color:var(--p);color:var(--p)}
+
+/* thẻ câu hỏi */
+.q{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:18px;scroll-margin-top:88px;box-shadow:none;transition:border-color .25s,box-shadow .25s,opacity .45s var(--ease),transform .45s var(--ease)}
+.q.pre{opacity:0;transform:translateY(22px)}
+.q.cur{border-color:var(--ink)}
+.q.ok{border-color:#5cc391}.q.no{border-color:#ec8f8f}
+.q.shake{animation:shake .42s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.qtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.badge{font:700 14px/1.4 var(--serif)}
+.badge.multi{font:600 12px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:var(--warn)}
 .q img{display:block;max-width:100%;height:auto}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.opts label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer;user-select:none}
-.opts input{width:20px;height:20px;margin:0}
-.opts label.ok{background:var(--gb);border-color:var(--g);color:var(--g)}
-.opts label.no{background:var(--rb);border-color:var(--r);color:var(--r)}
-.opts label.key{border-color:var(--g);border-style:dashed;color:var(--g)}
-.opts input:checked{accent-color:#1f4e99}.opts label.ok input{accent-color:var(--g)}.opts label.no input{accent-color:var(--r)}
-.msg{font-weight:700;margin-top:8px}.msg.ok{color:var(--g)}.msg.no{color:var(--r)}
-.warn{color:#8a5a00;font-size:13px;margin-bottom:6px}
-.ex{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:8px}
-.pic{overflow-x:auto}.pic img{cursor:zoom-in}.pic.z img{max-width:none;width:920px;cursor:zoom-out}
-.hint{display:none}
-#startbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff7ed;border-color:#f08c00}
-button.start{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700;font-size:16px;padding:10px 18px}
-button.end{background:var(--r);border-color:var(--r);color:#fff;font-weight:700}
-body.testing header,body.testing #practice,body.testing #startbox{display:none}
+.pic{overflow-x:auto;background:#fff;border-radius:10px}.pic img{cursor:zoom-in;margin:0 auto}.pic.z img{max-width:none;width:920px;cursor:zoom-out}
+.zoom{margin-left:auto;min-height:36px;padding:5px 12px;font-size:12px}
+.qh{font-weight:700;font-size:16px;margin-bottom:8px}
+.qo{display:flex;gap:10px;padding:8px 12px;border-radius:10px;background:#f4f4f5;margin-bottom:6px}
+.qo b{color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.opts label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:1px solid #c9c9ce;border-radius:6px;background:#fff;font-weight:800;font-size:18px;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .18s var(--ease),border-color .18s,background-color .18s,color .18s}
+.opts label:hover:not(:has(input:disabled)){border-color:#8b86ee;background:var(--p-soft)}
+.opts label:active:not(:has(input:disabled)){transform:translateY(1px)}
+.opts label:has(input:disabled){cursor:default}
+.opts label:has(input:focus-visible){outline:3px solid #6366f1;outline-offset:2px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label:has(input:checked){border-color:var(--p);background:var(--p);color:#fff}
+.opts label.ok{background:var(--ok-soft)!important;border-color:var(--ok)!important;color:var(--ok)!important;animation:pop .45s var(--ease)}
+.opts label.no{background:var(--no-soft)!important;border-color:var(--no)!important;color:var(--no)!important}
+.opts label.key{border-color:var(--ok);border-style:dashed;color:var(--ok)}
+.opts label.ok::after,.opts label.key::after{content:"✓"}
+.opts label.no::after{content:"✕"}
+@keyframes pop{40%{transform:scale(1.06)}}
+.msg{font-weight:700;margin-top:12px;padding:9px 14px;border-radius:6px;background:#fff4dc;color:var(--warn)}
+.msg:empty{display:none}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}.msg.no{background:var(--no-soft);color:var(--no)}
+.warn{color:var(--warn);background:#fff6e0;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.ex{margin-top:12px;border-left:2px solid var(--ink);padding:2px 0 2px 14px;animation:fade .4s var(--ease)}
+.ex img{margin-top:6px;border-radius:8px}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}}
+.q .row .sub{font-size:12px}
+.q .row button{min-height:38px;font-size:13px;padding:6px 12px}
+.pager{margin:0 0 8px}.pager button{flex:1}
+.skel{height:220px;border-radius:var(--r);margin-bottom:16px;background:linear-gradient(100deg,#e9e9ec 30%,#f8f8f9 50%,#e9e9ec 70%);background-size:220% 100%;animation:skel 1.2s linear infinite}
+@keyframes skel{to{background-position:-220% 0}}
+.empty{text-align:center;color:var(--mut)}
+
+/* thanh điều hướng nổi */
+#dock{width:max-content;white-space:nowrap;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;display:flex;align-items:center;gap:6px;padding:6px;border-radius:8px;background:#18181b;transform:translate(-50%,140%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
+#dock.show{transform:translate(-50%,0);visibility:visible}
+#dock button{background:transparent;border:0;color:#fff;min-width:48px;min-height:48px;border-radius:6px}
+#dock button:hover{background:rgba(255,255,255,.14);box-shadow:none}
+#dock button:disabled{opacity:.35;cursor:default}
+#dpos{min-width:132px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1)!important}
+dialog{border:0;border-radius:8px;padding:0;width:min(560px,calc(100vw - 24px));color:var(--ink);box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
+dialog[open]{animation:dlg .28s var(--ease)}
+dialog::backdrop{background:rgba(24,24,27,.55)}
+@keyframes dlg{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.dbody{padding:20px}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dhead h2{margin:0}
+#sgrid{max-height:52vh;overflow-y:auto;padding:4px}
+#modal{max-width:430px}#modal p{margin:0 0 6px;font-size:16px}
+.keys{font-size:12px;color:var(--mut);text-align:center;margin:0 0 14px}
+kbd{font:600 11px/1 inherit;border:1px solid #cfd2e6;border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:#fff}
+
+/* kiểm tra */
+body.testing header,body.testing #practice,body.testing #top{display:none}
 #tv{display:none}body.testing #tv{display:block}
-#tbar{position:sticky;top:0;z-index:6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}#clock.low{color:var(--r)}
-#tmsg{color:var(--r);font-weight:700;margin:0 0 10px}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
-#modal .m{background:#fff;border-radius:12px;padding:18px;max-width:420px;width:100%}
-#modal .m p{margin:0 0 14px;font-size:16px}
-#result{border:2px solid #1f4e99;text-align:center}#result .big{font-size:34px;font-weight:700}
-.q.tk{border-color:#1f4e99}
-.qh{font-weight:600;margin-bottom:6px}.qo{margin:3px 0 3px 4px}
-@media(max-width:700px){
-header{padding:6px 10px}header h1,#totalsub{display:none}#total{font-size:17px}
-main{padding:8px}.box{padding:8px;margin-bottom:8px}
-.tabs,#grid{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
-.tabs button{flex:0 0 auto}#grid button{flex:0 0 38px;padding:6px 0}
-.box .sub{font-size:12px}.q{padding:8px;scroll-margin-top:50px}
-.opts{flex-wrap:nowrap;gap:6px}.opts label{flex:1;justify-content:center;padding:10px 0}
-.hint{display:block;color:var(--mut);font-size:12px;margin-top:4px}}
+#tbar{position:sticky;top:8px;z-index:9;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:none;overflow:hidden}
+#tbar .sub{font-size:12px}
+#clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}#clock.low{color:var(--no);animation:beat 1s infinite}
+@keyframes beat{50%{opacity:.45}}
+#tprog{font-weight:600;text-align:center}
+#tline{position:absolute;left:0;bottom:0;height:5px;width:100%;transform-origin:left;background:var(--p);transition:transform .5s linear}
+#tbar.low #tline{background:var(--no)}
+button.end{background:var(--no);border-color:var(--no);color:#fff}
+body.testing .q{scroll-margin-top:118px}
+#tmsg{color:var(--no);font-weight:700}
+#result{text-align:center;padding:28px 18px}
+#result .ring{width:170px;height:170px;margin:12px auto}
+#result .ring div{font-size:38px}
+#result .big{font:700 22px/1.4 var(--serif);margin:4px 0}
+
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+@media(max-width:600px){
+body{font-size:14px}
+.hwrap{padding:8px 10px;gap:8px}.logo{width:32px;height:32px}h1{font-size:14px}#totalsub{display:none}
+#total{font-size:0}#total b{font-size:16px}#total span{font-size:12px}
+main{padding:10px}.box{padding:14px;margin-bottom:12px}#top{padding:0}
+#startbox{padding:14px}.score{padding:14px}button.start{width:100%}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 8px}
+.tabs button{flex:0 0 auto}
+.ngrid{grid-template-columns:repeat(6,1fr)}
+#exam .ngrid{max-height:236px;overflow-y:auto;padding:3px}
+.q{padding:10px}.pic.z img{width:760px}
+.opts{gap:6px}.opts label{min-height:52px;font-size:17px;gap:5px}
+.keys{display:none}
+#tbar{padding:10px 12px 14px}#clock{font-size:23px}#tbar .end{padding:8px 10px}
+}
+@media(hover:none){.keys{display:none}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.q.pre{opacity:1;transform:none}
+}
+
+/* ===== bố cục & kiểu hiện đại ===== */
+:root{--r:14px;--sh:0 1px 2px rgba(24,24,27,.04),0 4px 16px -6px rgba(24,24,27,.08)}
+header{border-bottom-color:var(--line)}
+.hwrap,main{max-width:1240px}
+.logo{border:0;border-radius:10px;background:#1f3a8a;color:#fff}.logo svg.i{width:24px;height:24px}
+h1,h2,.badge,#result .big,.ring div{letter-spacing:-.015em}
+h1,h2{font-weight:700}
+.box,.q{box-shadow:var(--sh)}
+.box{border-color:#ececef}
+button{border-radius:10px}
+#practice{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+#side{position:sticky;top:78px;max-height:calc(100vh - 94px);overflow-y:auto;scrollbar-width:thin;border-radius:var(--r)}
+#side .box{margin-bottom:12px;box-shadow:none}
+#content{min-width:0}
+#picker,#content .q{scroll-margin-top:82px}
+.score{padding:16px}.meter{height:8px;border-radius:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stats span{font-size:12px}
+.stats b{display:block;font-size:22px;line-height:1.3;letter-spacing:-.02em}
+#startbox{flex-direction:column;align-items:stretch;padding:16px;gap:12px}
+button.start{align-self:stretch}
+#side .ngrid{grid-template-columns:repeat(6,1fr)}
+#side .row .grp{width:100%}#side .row .grp button{flex:1;font-size:12px;padding:6px 8px}
+#side .row>span:first-child{display:none}
+.tabs button{border-radius:10px;min-width:96px}
+.seg{display:inline-flex;gap:2px;border:0;background:#e9e9ec;border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{border:0;border-radius:9px;min-height:36px;padding:5px 16px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--p);box-shadow:var(--sh)}
+.keys{text-align:left;margin-top:0}
+.q{padding:20px;border-color:#ececef}
+.q.cur{border-color:var(--p);box-shadow:0 0 0 3px rgba(31,58,138,.12),var(--sh)}
+.q.ok{border-color:#86d1ac}.q.no{border-color:#f0a8a8}
+.opts{gap:12px}.opts label{min-height:56px;border-radius:12px}
+.msg{border-radius:10px}
+.ex{border:0;background:#f6f6f7;border-radius:12px;padding:14px 16px}
+.ex img{mix-blend-mode:multiply}
+#dock{border-radius:16px}#dock button{border-radius:11px}
+dialog{border-radius:18px}
+#tv{max-width:880px;margin:0 auto}
+@media(max-width:999px){
+main{max-width:880px}
+#practice{display:flex;flex-direction:column;align-items:stretch;gap:0}
+#side,#content{display:contents}
+#top{order:0}#picker{order:1}#exam{order:2}#content>*:not(#picker){order:3}
+#side .box{margin-bottom:12px}
+#side .ngrid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
+.stats{display:flex;gap:8px 22px}
+.seg{display:flex;margin-bottom:12px}.seg button{flex:1}
+}
+@media(max-width:600px){
+.q{padding:12px}.opts{gap:6px}
+#side .ngrid{grid-template-columns:repeat(6,1fr)}
+.stats{justify-content:space-between;gap:8px}.stats b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.q.pre{opacity:1;transform:none}}
+
+/* ===== công nghệ cao ===== */
+:root{--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+#theme{min-width:44px;padding:0;flex:0 0 auto}
+.stats b,#total b,#clock,.badge,.ngrid button,.tabs button small,#dtxt,.opts label,#result .ring div,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* khung ngắm và tia quét cho câu đang làm */
+.q.cur::before{content:"";position:absolute;inset:-7px;pointer-events:none;--c:linear-gradient(var(--hud),var(--hud));background:var(--c) 0 0/22px 2px,var(--c) 0 0/2px 22px,var(--c) 100% 0/22px 2px,var(--c) 100% 0/2px 22px,var(--c) 0 100%/22px 2px,var(--c) 0 100%/2px 22px,var(--c) 100% 100%/22px 2px,var(--c) 100% 100%/2px 22px;background-repeat:no-repeat;animation:lock .35s var(--ease)}
+@keyframes lock{from{inset:-18px;opacity:0}}
+.q.cur::after{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--hud),transparent);opacity:0;animation:scan .9s var(--ease)}
+@keyframes scan{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
+:root{--hud:#1f3a8a}
+/* thanh tiến độ chia vạch */
+.meter{-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b0d12;--surface:#12151d;--ink:#e8ebf2;--mut:#9aa3b5;--line:#262c3a;--p-soft:#1a2236;--hud:#7ea2ff;--ok-soft:#0f2a1d;--no-soft:#321517;--warn:#f3c969;--sh:0 0 0 1px rgba(126,162,255,.04),0 8px 24px -12px rgba(0,0,0,.7)}
+html[data-theme="dark"] body{background:var(--bg) linear-gradient(rgba(126,162,255,.055) 1px,transparent 1px) 0 0/32px 32px;background-image:linear-gradient(rgba(126,162,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(126,162,255,.055) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+html[data-theme="dark"] header,html[data-theme="dark"] #tbar{background:rgba(11,13,18,.94);border-color:var(--line)}
+html[data-theme="dark"] .box,html[data-theme="dark"] .q{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] #side .box .score,html[data-theme="dark"] #startbox{border-color:var(--line)}
+html[data-theme="dark"] button,html[data-theme="dark"] .opts label{background:#181c26;border-color:#303849;color:var(--ink)}
+html[data-theme="dark"] button:hover,html[data-theme="dark"] .opts label:hover:not(:has(input:disabled)){border-color:var(--hud);background:#1d2332}
+html[data-theme="dark"] .tabs button.on,html[data-theme="dark"] button.primary{background:#1f3a8a;border-color:#7ea2ff;color:#fff;box-shadow:0 0 18px -6px #7ea2ff}
+html[data-theme="dark"] .tabs button small{color:var(--mut)}
+html[data-theme="dark"] .tabs button.on small{color:#fff}
+html[data-theme="dark"] button.start{background:#fbbf24;border-color:#fbbf24;color:#301c00}
+html[data-theme="dark"] button.start:hover{background:#ffd04f;border-color:#ffd04f;box-shadow:0 0 22px -6px #fbbf24}
+html[data-theme="dark"] button.end{background:#c22d2d;border-color:#e25555;color:#fff}
+html[data-theme="dark"] button.ghost-danger{color:#ff9a9a}
+html[data-theme="dark"] .opts label:has(input:checked){background:#1f3a8a;border-color:#7ea2ff;color:#fff;box-shadow:0 0 18px -6px #7ea2ff}
+html[data-theme="dark"] .opts label.ok{color:#7ee2ac!important;border-color:#2fbf77!important;box-shadow:0 0 18px -6px #2fbf77}
+html[data-theme="dark"] .opts label.no{color:#ff9a9a!important;border-color:#e25555!important;box-shadow:0 0 18px -6px #e25555}
+html[data-theme="dark"] .opts label.key{color:#7ee2ac;border-color:#2fbf77}
+html[data-theme="dark"] .msg.ok{color:#7ee2ac}html[data-theme="dark"] .msg.no,html[data-theme="dark"] #tmsg,html[data-theme="dark"] #clock.low{color:#ff9a9a}
+html[data-theme="dark"] .msg,html[data-theme="dark"] .warn{background:#2b2412}html[data-theme="dark"] .msg.ok{background:var(--ok-soft)}html[data-theme="dark"] .msg.no{background:var(--no-soft)}
+html[data-theme="dark"] .logo{background:#1f3a8a;box-shadow:0 0 16px -4px #7ea2ff}
+html[data-theme="dark"] .meter,html[data-theme="dark"] .tabs .bar,html[data-theme="dark"] .seg{background:#232938}
+html[data-theme="dark"] .meter i{background:#2fbf77}
+html[data-theme="dark"] .hbar i,html[data-theme="dark"] #tline{background:#7ea2ff;box-shadow:0 0 10px #7ea2ff}
+html[data-theme="dark"] .ngrid button{background:#161a24}
+html[data-theme="dark"] .ngrid .ok{background:#0f7a43;border-color:#2fbf77;color:#fff}
+html[data-theme="dark"] .ngrid .no{background:#c22d2d;border-color:#e25555;color:#fff}
+html[data-theme="dark"] .ngrid .did{background:#1f3a8a;border-color:#7ea2ff;color:#fff}
+html[data-theme="dark"] .seg button{background:transparent;border:0;color:var(--mut)}
+html[data-theme="dark"] .seg button[aria-pressed="true"]{background:#1f3a8a;color:#fff}
+html[data-theme="dark"] .badge{color:var(--hud)}html[data-theme="dark"] .badge.multi{color:var(--warn)}
+html[data-theme="dark"] .qo,html[data-theme="dark"] .ex,html[data-theme="dark"] kbd{background:#191e2a;border-color:#303849}
+html[data-theme="dark"] .qo b{color:var(--hud)}
+/* đề dạng ảnh đen trắng: đảo màu cho đồng bộ nền tối */
+html[data-theme="dark"] .pic{background:transparent}
+html[data-theme="dark"] .pic img,html[data-theme="dark"] .ex img{filter:invert(.9);mix-blend-mode:screen}
+html[data-theme="dark"] .ring .tr{stroke:#232938}html[data-theme="dark"] .ring .val{stroke:#7ea2ff;filter:drop-shadow(0 0 5px #7ea2ff)}
+html[data-theme="dark"] #result{background:var(--surface)}
+html[data-theme="dark"] dialog{background:var(--surface);color:var(--ink);border:1px solid #303849}
+html[data-theme="dark"] .skel{background-image:linear-gradient(100deg,#151924 30%,#1f2533 50%,#151924 70%)}
+html[data-theme="dark"] #dock{background:rgba(24,29,42,.96);border:1px solid #38425a;box-shadow:0 0 24px -10px #7ea2ff}
+html[data-theme="dark"] #dock button{background:transparent;border:0;color:#fff}
+html[data-theme="dark"] #dpos{background:rgba(126,162,255,.14)!important}
+@media(max-width:600px){.q.cur::before{inset:-4px}}
+@media(prefers-reduced-motion:reduce){.q.cur::after{display:none}}
+#theme .sun,html[data-theme="dark"] #theme .moon{display:none}
+html[data-theme="dark"] #theme .sun{display:block}
 </style></head><body>
-<header><h1>Trắc nghiệm công chứng</h1><div id="total"></div><div class="sub" id="totalsub"></div></header>
-<main>
-<div class="box" id="startbox"><div><strong>Bài kiểm tra ngẫu nhiên</strong><div class="sub">20 câu lấy ngẫu nhiên từ tất cả các đề · 20 phút · chỉ hiện đáp án và điểm sau khi nộp bài</div></div><button class="start" id="tstart">Làm bài kiểm tra</button></div>
-<div id="practice">
-<div class="box"><strong>Số câu đúng theo từng tệp</strong><div class="tabs" id="files"></div>
-<div class="sub" style="margin-top:8px">Mã đề trong tệp đang chọn (đúng / số câu có đáp án)</div><div class="tabs" id="exams"></div></div>
-<div class="box"><strong id="extitle"></strong><div class="sub" id="exnote"></div><div id="grid" style="margin-top:8px"></div>
-<div class="row"><span class="sub">Xanh: đúng · Đỏ: sai · Viền đứt: không có đáp án</span><span><button id="rex">Làm lại đề này</button> <button id="rall">Xóa toàn bộ bài làm</button></span></div></div>
-<div id="list"><div class="box">Chưa hiện được đề. Nếu bạn đang xem trước tệp trên điện thoại, hãy mở bằng đường link hoặc trên máy tính.</div></div>
-<div class="row"><button id="prev">← Đề trước</button><button id="next">Đề sau →</button></div>
+<header>
+<div class="hwrap">
+<div class="logo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></svg></div>
+<div><h1>Trắc nghiệm công chứng</h1><div class="sub" id="totalsub"></div></div>
+<div id="total"></div>
+<button id="theme" type="button"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>
 </div>
-<div id="tv"><div id="tbar"><div><span class="sub">Còn lại</span><div id="clock">20:00</div></div><div id="tprog" class="sub"></div><button class="end" id="tend">Kết thúc bài</button></div><div id="tmsg"></div><div id="tres"></div><div class="row" id="tfoot" style="display:none;margin:0 0 12px"><button id="tback">← Về trang luyện tập</button><button class="start" id="tagain">Làm bài kiểm tra mới</button></div><div id="tlist"></div></div>
+<div class="hbar" aria-hidden="true"><i id="hfill"></i></div>
+</header>
+<main>
+<div id="practice">
+<aside id="side">
+<section class="box" id="top">
+<div class="score" aria-label="Tiến độ ôn tập">
+<div class="meter" aria-hidden="true"><i id="rbar"></i></div>
+<div class="stats"><span>Đúng <b id="s-ok">0</b></span><span>Sai <b id="s-no">0</b></span><span>Chưa làm <b id="s-rest">0</b></span><span>Tỷ lệ đúng <b id="rpct">0%</b></span></div>
+</div>
+<div id="startbox">
+<div><h2>Bài kiểm tra ngẫu nhiên</h2><div class="sub">20 câu từ tất cả các đề · 20 phút · hiện đáp án sau khi nộp</div></div>
+<button class="start" id="tstart">Làm bài kiểm tra</button>
+</div>
+</section>
+<section class="box" id="exam"><h2 id="extitle"></h2><div class="sub" id="exnote" style="margin-bottom:10px"></div><div id="grid" class="ngrid"></div>
+<div class="legend"><span><i style="background:var(--ok)"></i>Đúng</span><span><i style="background:var(--no)"></i>Sai</span><span><i style="border:1px solid #b6b9d0"></i>Chưa làm</span><span><i style="border:1px dashed var(--mut)"></i>Không có đáp án</span></div>
+<div class="row"><span></span><span class="grp"><button id="rex">Làm lại đề này</button><button id="rall" class="ghost-danger">Xóa toàn bộ bài làm</button></span></div></section>
+</aside>
+<div id="content">
+<section class="box" id="picker"><h2>Chọn tệp đề</h2><div class="tabs" id="files"></div>
+<div class="lbl">Mã đề trong tệp (đúng / số câu có đáp án)</div><div class="tabs" id="exams"></div></section>
+<div class="seg" id="filter" role="group" aria-label="Lọc câu hỏi"><button data-f="all" aria-pressed="true">Tất cả</button><button data-f="todo" aria-pressed="false">Chưa làm</button><button data-f="wrong" aria-pressed="false">Câu sai</button></div>
+<p class="keys">Phím tắt: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> chọn đáp án cho câu đang viền sáng · <kbd>←</kbd> <kbd>→</kbd> chuyển câu</p>
+<div id="list"><div class="box">Chưa hiện được đề. Nếu bạn đang xem trước tệp trên điện thoại, hãy mở bằng đường link hoặc trên máy tính.</div></div>
+<div id="nomatch" class="box empty" hidden></div>
+<div class="row pager"><button id="prev"><svg class="i" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Đề trước</button><button id="next" class="primary">Đề sau<svg class="i" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div>
+</div>
+<div id="tv"><div id="tbar"><div><span class="sub">Còn lại</span><div id="clock" role="timer">20:00</div></div><div id="tprog" class="sub"></div><button class="end" id="tend">Kết thúc bài</button><i id="tline" aria-hidden="true"></i></div><div id="tmsg"></div><div id="tres"></div><div class="row" id="tfoot" style="display:none;margin:0 0 16px"><button id="tback">← Về trang luyện tập</button><button class="start" id="tagain">Làm bài kiểm tra mới</button></div><div id="tlist"></div></div>
 </main>
-<div id="modal"><div class="m"><p id="mtxt"></p><div class="row" style="justify-content:flex-end"><button id="mno">Không, làm tiếp</button><button class="end" id="myes">Có, kết thúc</button></div></div></div>
+<nav id="dock" aria-label="Điều hướng câu hỏi">
+<button id="dprev" aria-label="Câu trước"><svg class="i" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="dpos" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span id="dtxt">Câu 1</span></button>
+<button id="dnext" aria-label="Câu sau"><svg class="i" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="dtop" aria-label="Lên đầu trang"><svg class="i" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</nav>
+<dialog id="sheet" aria-labelledby="stitle"><div class="dbody"><div class="dhead"><h2 id="stitle">Danh sách câu</h2><button id="sclose" aria-label="Đóng"><svg class="i" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="sgrid" class="ngrid"></div></div></dialog>
+<dialog id="modal"><div class="dbody"><p id="mtxt"></p><div class="row" style="justify-content:flex-end"><button id="mno">Không, làm tiếp</button><button class="end" id="myes">Có, kết thúc</button></div></div></dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>const META=[{"id":"123","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","D"],"2":["Tệp 1","B"],"3":["Tệp 1","A"],"4":["Tệp 1","C"],"5":["Tệp 1","A"],"6":["Tệp 1","D"],"7":["Tệp 1","B"],"8":["Tệp 1","D"],"9":["Tệp 1","D"],"10":["Tệp 1","C"],"11":["Tệp 1","B"],"12":["Tệp 1","D"],"13":["Tệp 1","B"],"14":["Tệp 1","A"],"15":["Tệp 1","C"],"16":["Tệp 1","C"],"17":["Tệp 1","A"],"18":["Tệp 1","B"],"19":["Tệp 1","D"],"20":["Tệp 1","B"],"21":["Tệp 1","D"],"22":["Tệp 1","B"],"23":["Tệp 1","A"],"24":["Tệp 1","B"],"25":["Tệp 1","C"],"26":["Tệp 1","B"],"27":["Tệp 1","B"],"28":["Tệp 1","A"],"29":["Tệp 1","D"],"30":["Tệp 1","A"],"31":["Tệp 1","C"],"32":["Tệp 1","D"],"33":["Tệp 1","A"],"34":["Tệp 1","C"],"35":["Tệp 1","D"],"36":["Tệp 1","AD"],"37":["Tệp 1","B"],"38":["Tệp 1","C"],"39":["Tệp 1","D"],"40":["Tệp 1","C"],"41":["Tệp 1","B"],"42":["Tệp 1","C"],"43":["Tệp 1","B"],"44":["Tệp 1","D"],"45":["Tệp 1","B"],"46":["Tệp 1","C"],"47":["Tệp 1","B"],"48":["Tệp 1","A"],"49":["Tệp 1","C"],"50":["Tệp 1","C"],"51":["Tệp 1","A"],"52":["Tệp 1","D"],"53":["Tệp 1","C"],"54":["Tệp 1","B"],"55":["Tệp 1","B"],"56":["Tệp 1","B"],"57":["Tệp 1","A"],"58":["Tệp 1","D"],"59":["Tệp 1","A"],"60":["Tệp 1","B"]}},{"id":"124","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","B"],"2":["Tệp 1","C"],"3":["Tệp 1","B"],"4":["Tệp 1","D"],"5":["Tệp 1","C"],"6":["Tệp 1","A"],"7":["Tệp 1","D"],"8":["Tệp 1","C"],"9":["Tệp 1","C"],"10":["Tệp 1","B"],"11":["Tệp 1","B"],"12":["Tệp 1","B"],"13":["Tệp 1","D"],"14":["Tệp 1","B"],"15":["Tệp 1","A"],"16":["Tệp 1","D"],"17":["Tệp 1","A"],"18":["Tệp 1","B"],"19":["Tệp 1","C"],"20":["Tệp 1","B"],"21":["Tệp 1","D"],"22":["Tệp 1","D"],"23":["Tệp 1","D"],"24":["Tệp 1","B"],"25":["Tệp 1","B"],"26":["Tệp 1","D"],"27":["Tệp 1","B"],"28":["Tệp 1","D"],"29":["Tệp 1","D"],"30":["Tệp 1","A"],"31":["Tệp 1","D"],"32":["Tệp 1","D"],"33":["Tệp 1","C"],"34":["Tệp 1","A"],"35":["Tệp 1","B"],"36":["Tệp 1","A"],"37":["Tệp 1","D"],"38":["Tệp 1","D"],"39":["Tệp 1","D"],"40":["Tệp 1","B"],"41":["Tệp 1","C"],"42":["Tệp 1","BC"],"43":["Tệp 1","A"],"44":["Tệp 1","A"],"45":["Tệp 1","B"],"46":["Tệp 1","B"],"47":["Tệp 1","D"],"48":["Tệp 1","D"],"49":["Tệp 1","B"],"50":["Tệp 1","B"],"51":["Tệp 1","D"],"52":["Tệp 1","C"],"53":["Tệp 1","B"],"54":["Tệp 1","A"],"55":["Tệp 1","A"],"56":["Tệp 1","A"],"57":["Tệp 1","D"],"58":["Tệp 1","C"],"59":["Tệp 1","D"],"60":["Tệp 1","A"]}},{"id":"125","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","C"],"2":["Tệp 1","D"],"3":["Tệp 1","C"],"4":["Tệp 1","A"],"5":["Tệp 1","C"],"6":["Tệp 1","A"],"7":["Tệp 1","D"],"8":["Tệp 1","C"],"9":["Tệp 1","C"],"10":["Tệp 1","A"],"11":["Tệp 1","C"],"12":["Tệp 1","C"],"13":["Tệp 1","A"],"14":["Tệp 1","B"],"15":["Tệp 1","D"],"16":["Tệp 1","B"],"17":["Tệp 1","B"],"18":["Tệp 1","A"],"19":["Tệp 1","A"],"20":["Tệp 1","B"],"21":["Tệp 1","C"],"22":["Tệp 1","D"],"23":["Tệp 1","D"],"24":["Tệp 1","A"],"25":["Tệp 1","A"],"26":["Tệp 1","AD"],"27":["Tệp 1","B"],"28":["Tệp 1","D"],"29":["Tệp 1","B"],"30":["Tệp 1","A"],"31":["Tệp 1","D"],"32":["Tệp 1","C"],"33":["Tệp 1","C"],"34":["Tệp 1","D"],"35":["Tệp 1","D"],"36":["Tệp 1","D"],"37":["Tệp 1","B"],"38":["Tệp 1","C"],"39":["Tệp 1","B"],"40":["Tệp 1","D"],"41":["Tệp 1","D"],"42":["Tệp 1","C"],"43":["Tệp 1","B"],"44":["Tệp 1","A"],"45":["Tệp 1","A"],"46":["Tệp 1","B"],"47":["Tệp 1","D"],"48":["Tệp 1","D"],"49":["Tệp 1","A"],"50":["Tệp 1","A"],"51":["Tệp 1","C"],"52":["Tệp 1","B"],"53":["Tệp 1","A"],"54":["Tệp 1","D"],"55":["Tệp 1","D"],"56":["Tệp 1","D"],"57":["Tệp 1","C"],"58":["Tệp 1","B"],"59":["Tệp 1","C"],"60":["Tệp 1","D"]}},{"id":"126","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","A"],"2":["Tệp 1","C"],"3":["Tệp 1","C"],"4":["Tệp 1","A"],"5":["Tệp 1","B"],"6":["Tệp 1","B"],"7":["Tệp 1","A"],"8":["Tệp 1","B"],"9":["Tệp 1","A"],"10":["Tệp 1","B"],"11":["Tệp 1","C"],"12":["Tệp 1","A"],"13":["Tệp 1","B"],"14":["Tệp 1","C"],"15":["Tệp 1","A"],"16":["Tệp 1","D"],"17":["Tệp 1","A"],"18":["Tệp 1","B"],"19":["Tệp 1","C"],"20":["Tệp 1","C"],"21":["Tệp 1","A"],"22":["Tệp 1","A"],"23":["Tệp 1","C"],"24":["Tệp 1","D"],"25":["Tệp 1","C"],"26":["Tệp 1","A"],"27":["Tệp 1","A"],"28":["Tệp 1","A"],"29":["Tệp 1","B"],"30":["Tệp 1","B"],"31":["Tệp 1","C"],"32":["Tệp 1","B"],"33":["Tệp 1","C"],"34":["Tệp 1","A"],"35":["Tệp 1","D"],"36":["Tệp 1","B"],"37":["Tệp 1","A"],"38":["Tệp 1","CD"],"39":["Tệp 1","C"],"40":["Tệp 1","B"],"41":["Tệp 1","C"],"42":["Tệp 1","A"],"43":["Tệp 1","D"],"44":["Tệp 1","C"],"45":["Tệp 1","B"],"46":["Tệp 1","B"],"47":["Tệp 1","D"],"48":["Tệp 1","A"],"49":["Tệp 1","D"],"50":["Tệp 1","D"],"51":["Tệp 1","B"],"52":["Tệp 1","A"],"53":["Tệp 1","D"],"54":["Tệp 1","C"],"55":["Tệp 1","C"],"56":["Tệp 1","C"],"57":["Tệp 1","B"],"58":["Tệp 1","A"],"59":["Tệp 1","B"],"60":["Tệp 1","C"]}},{"id":"127","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","B"],"2":["Tệp 1","D"],"3":["Tệp 1","C"],"4":["Tệp 1","B"],"5":["Tệp 1","B"],"6":["Tệp 1","B"],"7":["Tệp 1","D"],"8":["Tệp 1","C"],"9":["Tệp 1","A"],"10":["Tệp 1","D"],"11":["Tệp 1","D"],"12":["Tệp 1","D"],"13":["Tệp 1","D"],"14":["Tệp 1","C"],"15":["Tệp 1","A"],"16":["Tệp 1","C"],"17":["Tệp 1","A"],"18":["Tệp 1","C"],"19":["Tệp 1","D"],"20":["Tệp 1","A"],"21":["Tệp 1","D"],"22":["Tệp 1","C"],"23":["Tệp 1","D"],"24":["Tệp 1","D"],"25":["Tệp 1","B"],"26":["Tệp 1","A"],"27":["Tệp 1","D"],"28":["Tệp 1","C"],"29":["Tệp 1","C"],"30":["Tệp 1","D"],"31":["Tệp 1","A"],"32":["Tệp 1","A"],"33":["Tệp 1","C"],"34":["Tệp 1","A"],"35":["Tệp 1","A"],"36":["Tệp 1","C"],"37":["Tệp 1","B"],"38":["Tệp 1","C"],"39":["Tệp 1","C"],"40":["Tệp 1","B"],"41":["Tệp 1","B"],"42":["Tệp 1","A"],"43":["Tệp 1","D"],"44":["Tệp 1","C"],"45":["Tệp 1","A"],"46":["Tệp 1","A"],"47":["Tệp 1","A"],"48":["Tệp 1","C"],"49":["Tệp 1","C"],"50":["Tệp 1","C"],"51":["Tệp 1","A"],"52":["Tệp 1","D"],"53":["Tệp 1","C"],"54":["Tệp 1","B"],"55":["Tệp 1","B"],"56":["Tệp 1","B"],"57":["Tệp 1","A"],"58":["Tệp 1","D"],"59":["Tệp 1","A"],"60":["Tệp 1","B"]}},{"id":"128","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","C"],"2":["Tệp 1","C"],"3":["Tệp 1","A"],"4":["Tệp 1","D"],"5":["Tệp 1","D"],"6":["Tệp 1","B"],"7":["Tệp 1","C"],"8":["Tệp 1","C"],"9":["Tệp 1","B"],"10":["Tệp 1","D"],"11":["Tệp 1","C"],"12":["Tệp 1","C"],"13":["Tệp 1","B"],"14":["Tệp 1","C"],"15":["Tệp 1","A"],"16":["Tệp 1","A"],"17":["Tệp 1","B"],"18":["Tệp 1","AB"],"19":["Tệp 1","C"],"20":["Tệp 1","C"],"21":["Tệp 1","B"],"22":["Tệp 1","C"],"23":["Tệp 1","A"],"24":["Tệp 1","D"],"25":["Tệp 1","C"],"26":["Tệp 1","D"],"27":["Tệp 1","D"],"28":["Tệp 1","D"],"29":["Tệp 1","A"],"30":["Tệp 1","D"],"31":["Tệp 1","A"],"32":["Tệp 1","A"],"33":["Tệp 1","B"],"34":["Tệp 1","B"],"35":["Tệp 1","B"],"36":["Tệp 1","C"],"37":["Tệp 1","C"],"38":["Tệp 1","B"],"39":["Tệp 1","A"],"40":["Tệp 1","C"],"41":["Tệp 1","A"],"42":["Tệp 1","B"],"43":["Tệp 1","C"],"44":["Tệp 1","A"],"45":["Tệp 1","C"],"46":["Tệp 1","C"],"47":["Tệp 1","D"],"48":["Tệp 1","B"],"49":["Tệp 1","B"],"50":["Tệp 1","B"],"51":["Tệp 1","D"],"52":["Tệp 1","C"],"53":["Tệp 1","B"],"54":["Tệp 1","A"],"55":["Tệp 1","A"],"56":["Tệp 1","A"],"57":["Tệp 1","D"],"58":["Tệp 1","C"],"59":["Tệp 1","D"],"60":["Tệp 1","A"]}},{"id":"129","count":48,"missing":[14,15,16,17,18,19,20,21,22,23,24,25],"nokey":[],"files":{"Tệp 1":48},"keyed":{"1":["Tệp 1","A"],"2":["Tệp 1","D"],"3":["Tệp 1","C"],"4":["Tệp 1","A"],"5":["Tệp 1","D"],"6":["Tệp 1","CD"],"7":["Tệp 1","C"],"8":["Tệp 1","D"],"9":["Tệp 1","C"],"10":["Tệp 1","C"],"11":["Tệp 1","C"],"12":["Tệp 1","D"],"13":["Tệp 1","D"],"26":["Tệp 1","D"],"27":["Tệp 1","C"],"28":["Tệp 1","C"],"29":["Tệp 1","B"],"30":["Tệp 1","C"],"31":["Tệp 1","B"],"32":["Tệp 1","D"],"33":["Tệp 1","C"],"34":["Tệp 1","A"],"35":["Tệp 1","D"],"36":["Tệp 1","D"],"37":["Tệp 1","C"],"38":["Tệp 1","D"],"39":["Tệp 1","A"],"40":["Tệp 1","D"],"41":["Tệp 1","B"],"42":["Tệp 1","A"],"43":["Tệp 1","C"],"44":["Tệp 1","C"],"45":["Tệp 1","B"],"46":["Tệp 1","A"],"47":["Tệp 1","A"],"48":["Tệp 1","A"],"49":["Tệp 1","A"],"50":["Tệp 1","A"],"51":["Tệp 1","C"],"52":["Tệp 1","B"],"53":["Tệp 1","A"],"54":["Tệp 1","D"],"55":["Tệp 1","D"],"56":["Tệp 1","D"],"57":["Tệp 1","C"],"58":["Tệp 1","B"],"59":["Tệp 1","C"],"60":["Tệp 1","D"]}},{"id":"130","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","B"],"2":["Tệp 1","A"],"3":["Tệp 1","A"],"4":["Tệp 1","B"],"5":["Tệp 1","B"],"6":["Tệp 1","A"],"7":["Tệp 1","C"],"8":["Tệp 1","A"],"9":["Tệp 1","D"],"10":["Tệp 1","B"],"11":["Tệp 1","A"],"12":["Tệp 1","C"],"13":["Tệp 1","A"],"14":["Tệp 1","C"],"15":["Tệp 1","B"],"16":["Tệp 1","D"],"17":["Tệp 1","D"],"18":["Tệp 1","A"],"19":["Tệp 1","C"],"20":["Tệp 1","A"],"21":["Tệp 1","D"],"22":["Tệp 1","A"],"23":["Tệp 1","B"],"24":["Tệp 1","D"],"25":["Tệp 1","D"],"26":["Tệp 1","A"],"27":["Tệp 1","C"],"28":["Tệp 1","A"],"29":["Tệp 1","D"],"30":["Tệp 1","A"],"31":["Tệp 1","A"],"32":["Tệp 1","C"],"33":["Tệp 1","D"],"34":["Tệp 1","B"],"35":["Tệp 1","D"],"36":["Tệp 1","C"],"37":["Tệp 1","A"],"38":["Tệp 1","A"],"39":["Tệp 1","B"],"40":["Tệp 1","AC"],"41":["Tệp 1","B"],"42":["Tệp 1","A"],"43":["Tệp 1","D"],"44":["Tệp 1","D"],"45":["Tệp 1","C"],"46":["Tệp 1","D"],"47":["Tệp 1","A"],"48":["Tệp 1","D"],"49":["Tệp 1","D"],"50":["Tệp 1","D"],"51":["Tệp 1","B"],"52":["Tệp 1","A"],"53":["Tệp 1","D"],"54":["Tệp 1","C"],"55":["Tệp 1","C"],"56":["Tệp 1","C"],"57":["Tệp 1","B"],"58":["Tệp 1","A"],"59":["Tệp 1","B"],"60":["Tệp 1","C"]}},{"id":"131","count":60,"missing":[],"nokey":[49,50,51,52,53,54,55,56,57,58,59,60],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","D"],"2":["Tệp 1","C"],"3":["Tệp 1","B"],"4":["Tệp 1","B"],"5":["Tệp 1","D"],"6":["Tệp 1","C"],"7":["Tệp 1","A"],"8":["Tệp 1","C"],"9":["Tệp 1","A"],"10":["Tệp 1","D"],"11":["Tệp 1","D"],"12":["Tệp 1","B"],"13":["Tệp 1","B"],"14":["Tệp 1","A"],"15":["Tệp 1","B"],"16":["Tệp 1","D"],"17":["Tệp 1","C"],"18":["Tệp 1","A"],"19":["Tệp 1","B"],"20":["Tệp 1","D"],"21":["Tệp 1","B"],"22":["Tệp 1","A"],"23":["Tệp 1","D"],"24":["Tệp 1","D"],"25":["Tệp 1","B"],"26":["Tệp 1","D"],"27":["Tệp 1","A"],"28":["Tệp 1","AB"],"29":["Tệp 1","B"],"30":["Tệp 1","A"],"31":["Tệp 1","A"],"32":["Tệp 1","B"],"33":["Tệp 1","C"],"34":["Tệp 1","C"],"35":["Tệp 1","B"],"36":["Tệp 1","C"],"37":["Tệp 1","A"],"38":["Tệp 1","D"],"39":["Tệp 1","A"],"40":["Tệp 1","A"],"41":["Tệp 1","A"],"42":["Tệp 1","B"],"43":["Tệp 1","A"],"44":["Tệp 1","C"],"45":["Tệp 1","C"],"46":["Tệp 1","D"],"47":["Tệp 1","A"],"48":["Tệp 1","B"]}},{"id":"132","count":60,"missing":[],"nokey":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32],"files":{"Tệp 1":60},"keyed":{"33":["Tệp 1","C"],"34":["Tệp 1","A"],"35":["Tệp 1","C"],"36":["Tệp 1","C"],"37":["Tệp 1","C"],"38":["Tệp 1","D"],"39":["Tệp 1","A"],"40":["Tệp 1","B"],"41":["Tệp 1","C"],"42":["Tệp 1","B"],"43":["Tệp 1","C"],"44":["Tệp 1","A"],"45":["Tệp 1","D"],"46":["Tệp 1","D"],"47":["Tệp 1","C"],"48":["Tệp 1","D"],"49":["Tệp 1","B"],"50":["Tệp 1","B"],"51":["Tệp 1","D"],"52":["Tệp 1","C"],"53":["Tệp 1","B"],"54":["Tệp 1","A"],"55":["Tệp 1","A"],"56":["Tệp 1","A"],"57":["Tệp 1","D"],"58":["Tệp 1","C"],"59":["Tệp 1","D"],"60":["Tệp 1","A"]}},{"id":"133","count":60,"missing":[],"nokey":[],"files":{"Tệp 1":60},"keyed":{"1":["Tệp 1","CD"],"2":["Tệp 1","B"],"3":["Tệp 1","C"],"4":["Tệp 1","A"],"5":["Tệp 1","D"],"6":["Tệp 1","A"],"7":["Tệp 1","C"],"8":["Tệp 1","C"],"9":["Tệp 1","A"],"10":["Tệp 1","A"],"11":["Tệp 1","B"],"12":["Tệp 1","D"],"13":["Tệp 1","A"],"14":["Tệp 1","C"],"15":["Tệp 1","A"],"16":["Tệp 1","D"],"17":["Tệp 1","C"],"18":["Tệp 1","B"],"19":["Tệp 1","A"],"20":["Tệp 1","A"],"21":["Tệp 1","D"],"22":["Tệp 1","A"],"23":["Tệp 1","C"],"24":["Tệp 1","D"],"25":["Tệp 1","D"],"26":["Tệp 1","D"],"27":["Tệp 1","A"],"28":["Tệp 1","C"],"29":["Tệp 1","D"],"30":["Tệp 1","C"],"31":["Tệp 1","C"],"32":["Tệp 1","D"],"33":["Tệp 1","C"],"34":["Tệp 1","D"],"35":["Tệp 1","C"],"36":["Tệp 1","A"],"37":["Tệp 1","B"],"38":["Tệp 1","D"],"39":["Tệp 1","C"],"40":["Tệp 1","D"],"41":["Tệp 1","C"],"42":["Tệp 1","A"],"43":["Tệp 1","A"],"44":["Tệp 1","B"],"45":["Tệp 1","D"],"46":["Tệp 1","C"],"47":["Tệp 1","B"],"48":["Tệp 1","A"],"49":["Tệp 1","A"],"50":["Tệp 1","A"],"51":["Tệp 1","C"],"52":["Tệp 1","B"],"53":["Tệp 1","A"],"54":["Tệp 1","D"],"55":["Tệp 1","D"],"56":["Tệp 1","D"],"57":["Tệp 1","C"],"58":["Tệp 1","B"],"59":["Tệp 1","C"],"60":["Tệp 1","D"]}},{"id":"01","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.1":60},"keyed":{"1":["Tệp 2.1","D"],"2":["Tệp 2.1","C"],"3":["Tệp 2.1","B"],"4":["Tệp 2.1","C"],"5":["Tệp 2.1","A"],"6":["Tệp 2.1","D"],"7":["Tệp 2.1","B"],"8":["Tệp 2.1","C"],"9":["Tệp 2.1","D"],"10":["Tệp 2.1","B"],"11":["Tệp 2.1","D"],"12":["Tệp 2.1","B"],"13":["Tệp 2.1","A"],"14":["Tệp 2.1","A"],"15":["Tệp 2.1","B"],"16":["Tệp 2.1","D"],"17":["Tệp 2.1","D"],"18":["Tệp 2.1","C"],"19":["Tệp 2.1","A"],"20":["Tệp 2.1","A"],"21":["Tệp 2.1","C"],"22":["Tệp 2.1","D"],"23":["Tệp 2.1","C"],"24":["Tệp 2.1","A"],"25":["Tệp 2.1","C"],"26":["Tệp 2.1","D"],"27":["Tệp 2.1","D"],"28":["Tệp 2.1","C"],"29":["Tệp 2.1","B"],"30":["Tệp 2.1","B"],"31":["Tệp 2.1","A"],"32":["Tệp 2.1","A"],"33":["Tệp 2.1","C"],"34":["Tệp 2.1","B"],"35":["Tệp 2.1","C"],"36":["Tệp 2.1","C"],"37":["Tệp 2.1","D"],"38":["Tệp 2.1","B"],"39":["Tệp 2.1","B"],"40":["Tệp 2.1","C"],"41":["Tệp 2.1","B"],"42":["Tệp 2.1","C"],"43":["Tệp 2.1","C"],"44":["Tệp 2.1","A"],"45":["Tệp 2.1","D"],"46":["Tệp 2.1","A"],"47":["Tệp 2.1","B"],"48":["Tệp 2.1","D"],"49":["Tệp 2.1","A"],"50":["Tệp 2.1","B"],"51":["Tệp 2.1","D"],"52":["Tệp 2.1","B"],"53":["Tệp 2.1","B"],"54":["Tệp 2.1","A"],"55":["Tệp 2.1","A"],"56":["Tệp 2.1","D"],"57":["Tệp 2.1","A"],"58":["Tệp 2.1","C"],"59":["Tệp 2.1","A"],"60":["Tệp 2.1","D"]}},{"id":"02","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.1":60},"keyed":{"1":["Tệp 2.1","A"],"2":["Tệp 2.1","D"],"3":["Tệp 2.1","C"],"4":["Tệp 2.1","C"],"5":["Tệp 2.1","B"],"6":["Tệp 2.1","A"],"7":["Tệp 2.1","A"],"8":["Tệp 2.1","A"],"9":["Tệp 2.1","A"],"10":["Tệp 2.1","A"],"11":["Tệp 2.1","B"],"12":["Tệp 2.1","A"],"13":["Tệp 2.1","D"],"14":["Tệp 2.1","C"],"15":["Tệp 2.1","A"],"16":["Tệp 2.1","D"],"17":["Tệp 2.1","A"],"18":["Tệp 2.1","B"],"19":["Tệp 2.1","B"],"20":["Tệp 2.1","D"],"21":["Tệp 2.1","D"],"22":["Tệp 2.1","C"],"23":["Tệp 2.1","C"],"24":["Tệp 2.1","D"],"25":["Tệp 2.1","C"],"26":["Tệp 2.1","B"],"27":["Tệp 2.1","D"],"28":["Tệp 2.1","A"],"29":["Tệp 2.1","C"],"30":["Tệp 2.1","D"],"31":["Tệp 2.1","B"],"32":["Tệp 2.1","C"],"33":["Tệp 2.1","C"],"34":["Tệp 2.1","D"],"35":["Tệp 2.1","B"],"36":["Tệp 2.1","D"],"37":["Tệp 2.1","B"],"38":["Tệp 2.1","D"],"39":["Tệp 2.1","A"],"40":["Tệp 2.1","C"],"41":["Tệp 2.1","A"],"42":["Tệp 2.1","C"],"43":["Tệp 2.1","B"],"44":["Tệp 2.1","C"],"45":["Tệp 2.1","B"],"46":["Tệp 2.1","D"],"47":["Tệp 2.1","D"],"48":["Tệp 2.1","B"],"49":["Tệp 2.1","B"],"50":["Tệp 2.1","D"],"51":["Tệp 2.1","C"],"52":["Tệp 2.1","A"],"53":["Tệp 2.1","D"],"54":["Tệp 2.1","B"],"55":["Tệp 2.1","B"],"56":["Tệp 2.1","C"],"57":["Tệp 2.1","B"],"58":["Tệp 2.1","C"],"59":["Tệp 2.1","A"],"60":["Tệp 2.1","A"]}},{"id":"03","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.1":60},"keyed":{"1":["Tệp 2.1","C"],"2":["Tệp 2.1","B"],"3":["Tệp 2.1","D"],"4":["Tệp 2.1","D"],"5":["Tệp 2.1","A"],"6":["Tệp 2.1","A"],"7":["Tệp 2.1","D"],"8":["Tệp 2.1","A"],"9":["Tệp 2.1","A"],"10":["Tệp 2.1","A"],"11":["Tệp 2.1","A"],"12":["Tệp 2.1","B"],"13":["Tệp 2.1","D"],"14":["Tệp 2.1","C"],"15":["Tệp 2.1","B"],"16":["Tệp 2.1","A"],"17":["Tệp 2.1","C"],"18":["Tệp 2.1","C"],"19":["Tệp 2.1","D"],"20":["Tệp 2.1","B"],"21":["Tệp 2.1","C"],"22":["Tệp 2.1","D"],"23":["Tệp 2.1","D"],"24":["Tệp 2.1","B"],"25":["Tệp 2.1","B"],"26":["Tệp 2.1","A"],"27":["Tệp 2.1","C"],"28":["Tệp 2.1","C"],"29":["Tệp 2.1","D"],"30":["Tệp 2.1","A"],"31":["Tệp 2.1","D"],"32":["Tệp 2.1","D"],"33":["Tệp 2.1","B"],"34":["Tệp 2.1","C"],"35":["Tệp 2.1","B"],"36":["Tệp 2.1","A"],"37":["Tệp 2.1","B"],"38":["Tệp 2.1","A"],"39":["Tệp 2.1","D"],"40":["Tệp 2.1","A"],"41":["Tệp 2.1","D"],"42":["Tệp 2.1","C"],"43":["Tệp 2.1","B"],"44":["Tệp 2.1","A"],"45":["Tệp 2.1","B"],"46":["Tệp 2.1","D"],"47":["Tệp 2.1","A"],"48":["Tệp 2.1","D"],"49":["Tệp 2.1","B"],"50":["Tệp 2.1","D"],"51":["Tệp 2.1","C"],"52":["Tệp 2.1","C"],"53":["Tệp 2.1","C"],"54":["Tệp 2.1","C"],"55":["Tệp 2.1","C"],"56":["Tệp 2.1","B"],"57":["Tệp 2.1","B"],"58":["Tệp 2.1","B"],"59":["Tệp 2.1","A"],"60":["Tệp 2.1","C"]}},{"id":"04","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.1":60},"keyed":{"1":["Tệp 2.1","D"],"2":["Tệp 2.1","B"],"3":["Tệp 2.1","C"],"4":["Tệp 2.1","A"],"5":["Tệp 2.1","A"],"6":["Tệp 2.1","A"],"7":["Tệp 2.1","D"],"8":["Tệp 2.1","B"],"9":["Tệp 2.1","B"],"10":["Tệp 2.1","D"],"11":["Tệp 2.1","D"],"12":["Tệp 2.1","C"],"13":["Tệp 2.1","B"],"14":["Tệp 2.1","A"],"15":["Tệp 2.1","B"],"16":["Tệp 2.1","D"],"17":["Tệp 2.1","C"],"18":["Tệp 2.1","B"],"19":["Tệp 2.1","A"],"20":["Tệp 2.1","A"],"21":["Tệp 2.1","C"],"22":["Tệp 2.1","C"],"23":["Tệp 2.1","C"],"24":["Tệp 2.1","B"],"25":["Tệp 2.1","D"],"26":["Tệp 2.1","D"],"27":["Tệp 2.1","A"],"28":["Tệp 2.1","C"],"29":["Tệp 2.1","C"],"30":["Tệp 2.1","B"],"31":["Tệp 2.1","C"],"32":["Tệp 2.1","C"],"33":["Tệp 2.1","D"],"34":["Tệp 2.1","D"],"35":["Tệp 2.1","D"],"36":["Tệp 2.1","A"],"37":["Tệp 2.1","B"],"38":["Tệp 2.1","A"],"39":["Tệp 2.1","A"],"40":["Tệp 2.1","A"],"41":["Tệp 2.1","A"],"42":["Tệp 2.1","B"],"43":["Tệp 2.1","D"],"44":["Tệp 2.1","C"],"45":["Tệp 2.1","A"],"46":["Tệp 2.1","C"],"47":["Tệp 2.1","A"],"48":["Tệp 2.1","B"],"49":["Tệp 2.1","D"],"50":["Tệp 2.1","D"],"51":["Tệp 2.1","A"],"52":["Tệp 2.1","C"],"53":["Tệp 2.1","D"],"54":["Tệp 2.1","C"],"55":["Tệp 2.1","B"],"56":["Tệp 2.1","B"],"57":["Tệp 2.1","B"],"58":["Tệp 2.1","C"],"59":["Tệp 2.1","D"],"60":["Tệp 2.1","B"]}},{"id":"05","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.2":60},"keyed":{"1":["Tệp 2.2","D"],"2":["Tệp 2.2","C"],"3":["Tệp 2.2","B"],"4":["Tệp 2.2","C"],"5":["Tệp 2.2","D"],"6":["Tệp 2.2","C"],"7":["Tệp 2.2","C"],"8":["Tệp 2.2","A"],"9":["Tệp 2.2","B"],"10":["Tệp 2.2","B"],"11":["Tệp 2.2","B"],"12":["Tệp 2.2","D"],"13":["Tệp 2.2","B"],"14":["Tệp 2.2","A"],"15":["Tệp 2.2","C"],"16":["Tệp 2.2","A"],"17":["Tệp 2.2","A"],"18":["Tệp 2.2","D"],"19":["Tệp 2.2","C"],"20":["Tệp 2.2","C"],"21":["Tệp 2.2","D"],"22":["Tệp 2.2","A"],"23":["Tệp 2.2","A"],"24":["Tệp 2.2","C"],"25":["Tệp 2.2","C"],"26":["Tệp 2.2","A"],"27":["Tệp 2.2","C"],"28":["Tệp 2.2","B"],"29":["Tệp 2.2","B"],"30":["Tệp 2.2","B"],"31":["Tệp 2.2","B"],"32":["Tệp 2.2","B"],"33":["Tệp 2.2","D"],"34":["Tệp 2.2","B"],"35":["Tệp 2.2","D"],"36":["Tệp 2.2","C"],"37":["Tệp 2.2","B"],"38":["Tệp 2.2","B"],"39":["Tệp 2.2","A"],"40":["Tệp 2.2","A"],"41":["Tệp 2.2","C"],"42":["Tệp 2.2","B"],"43":["Tệp 2.2","A"],"44":["Tệp 2.2","A"],"45":["Tệp 2.2","D"],"46":["Tệp 2.2","D"],"47":["Tệp 2.2","B"],"48":["Tệp 2.2","C"],"49":["Tệp 2.2","D"],"50":["Tệp 2.2","C"],"51":["Tệp 2.2","C"],"52":["Tệp 2.2","D"],"53":["Tệp 2.2","A"],"54":["Tệp 2.2","D"],"55":["Tệp 2.2","A"],"56":["Tệp 2.2","A"],"57":["Tệp 2.2","D"],"58":["Tệp 2.2","D"],"59":["Tệp 2.2","A"],"60":["Tệp 2.2","D"]}},{"id":"06","count":49,"missing":[1,2,3,4,5,6,7,8,9,10,11],"nokey":[],"files":{"Tệp 2.2":49},"keyed":{"12":["Tệp 2.2","D"],"13":["Tệp 2.2","D"],"14":["Tệp 2.2","D"],"15":["Tệp 2.2","C"],"16":["Tệp 2.2","A"],"17":["Tệp 2.2","C"],"18":["Tệp 2.2","D"],"19":["Tệp 2.2","D"],"20":["Tệp 2.2","D"],"21":["Tệp 2.2","A"],"22":["Tệp 2.2","C"],"23":["Tệp 2.2","C"],"24":["Tệp 2.2","A"],"25":["Tệp 2.2","D"],"26":["Tệp 2.2","B"],"27":["Tệp 2.2","C"],"28":["Tệp 2.2","C"],"29":["Tệp 2.2","B"],"30":["Tệp 2.2","C"],"31":["Tệp 2.2","A"],"32":["Tệp 2.2","B"],"33":["Tệp 2.2","A"],"34":["Tệp 2.2","A"],"35":["Tệp 2.2","C"],"36":["Tệp 2.2","B"],"37":["Tệp 2.2","D"],"38":["Tệp 2.2","B"],"39":["Tệp 2.2","D"],"40":["Tệp 2.2","A"],"41":["Tệp 2.2","A"],"42":["Tệp 2.2","C"],"43":["Tệp 2.2","B"],"44":["Tệp 2.2","B"],"45":["Tệp 2.2","B"],"46":["Tệp 2.2","A"],"47":["Tệp 2.2","D"],"48":["Tệp 2.2","B"],"49":["Tệp 2.2","A"],"50":["Tệp 2.2","C"],"51":["Tệp 2.2","C"],"52":["Tệp 2.2","A"],"53":["Tệp 2.2","A"],"54":["Tệp 2.2","B"],"55":["Tệp 2.2","A"],"56":["Tệp 2.2","D"],"57":["Tệp 2.2","B"],"58":["Tệp 2.2","C"],"59":["Tệp 2.2","C"],"60":["Tệp 2.2","D"]}},{"id":"07","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.2":60},"keyed":{"1":["Tệp 2.2","C"],"2":["Tệp 2.2","A"],"3":["Tệp 2.2","A"],"4":["Tệp 2.2","C"],"5":["Tệp 2.2","D"],"6":["Tệp 2.2","B"],"7":["Tệp 2.2","D"],"8":["Tệp 2.2","A"],"9":["Tệp 2.2","B"],"10":["Tệp 2.2","D"],"11":["Tệp 2.2","B"],"12":["Tệp 2.2","A"],"13":["Tệp 2.2","A"],"14":["Tệp 2.2","D"],"15":["Tệp 2.2","B"],"16":["Tệp 2.2","D"],"17":["Tệp 2.2","A"],"18":["Tệp 2.2","B"],"19":["Tệp 2.2","C"],"20":["Tệp 2.2","C"],"21":["Tệp 2.2","D"],"22":["Tệp 2.2","B"],"23":["Tệp 2.2","C"],"24":["Tệp 2.2","C"],"25":["Tệp 2.2","B"],"26":["Tệp 2.2","A"],"27":["Tệp 2.2","B"],"28":["Tệp 2.2","B"],"29":["Tệp 2.2","A"],"30":["Tệp 2.2","D"],"31":["Tệp 2.2","A"],"32":["Tệp 2.2","B"],"33":["Tệp 2.2","D"],"34":["Tệp 2.2","B"],"35":["Tệp 2.2","A"],"36":["Tệp 2.2","C"],"37":["Tệp 2.2","D"],"38":["Tệp 2.2","B"],"39":["Tệp 2.2","B"],"40":["Tệp 2.2","C"],"41":["Tệp 2.2","D"],"42":["Tệp 2.2","D"],"43":["Tệp 2.2","A"],"44":["Tệp 2.2","C"],"45":["Tệp 2.2","A"],"46":["Tệp 2.2","D"],"47":["Tệp 2.2","C"],"48":["Tệp 2.2","B"],"49":["Tệp 2.2","C"],"50":["Tệp 2.2","D"],"51":["Tệp 2.2","C"],"52":["Tệp 2.2","A"],"53":["Tệp 2.2","B"],"54":["Tệp 2.2","C"],"55":["Tệp 2.2","D"],"56":["Tệp 2.2","D"],"57":["Tệp 2.2","C"],"58":["Tệp 2.2","A"],"59":["Tệp 2.2","A"],"60":["Tệp 2.2","C"]}},{"id":"08","count":49,"missing":[6,7,8,9,10,11,12,13,14,15,16],"nokey":[],"files":{"Tệp 2.2":49},"keyed":{"1":["Tệp 2.2","A"],"2":["Tệp 2.2","D"],"3":["Tệp 2.2","D"],"4":["Tệp 2.2","D"],"5":["Tệp 2.2","D"],"17":["Tệp 2.2","A"],"18":["Tệp 2.2","A"],"19":["Tệp 2.2","D"],"20":["Tệp 2.2","B"],"21":["Tệp 2.2","B"],"22":["Tệp 2.2","C"],"23":["Tệp 2.2","A"],"24":["Tệp 2.2","A"],"25":["Tệp 2.2","D"],"26":["Tệp 2.2","A"],"27":["Tệp 2.2","B"],"28":["Tệp 2.2","A"],"29":["Tệp 2.2","B"],"30":["Tệp 2.2","C"],"31":["Tệp 2.2","B"],"32":["Tệp 2.2","A"],"33":["Tệp 2.2","B"],"34":["Tệp 2.2","C"],"35":["Tệp 2.2","B"],"36":["Tệp 2.2","D"],"37":["Tệp 2.2","D"],"38":["Tệp 2.2","A"],"39":["Tệp 2.2","B"],"40":["Tệp 2.2","A"],"41":["Tệp 2.2","D"],"42":["Tệp 2.2","C"],"43":["Tệp 2.2","C"],"44":["Tệp 2.2","D"],"45":["Tệp 2.2","C"],"46":["Tệp 2.2","A"],"47":["Tệp 2.2","B"],"48":["Tệp 2.2","D"],"49":["Tệp 2.2","C"],"50":["Tệp 2.2","C"],"51":["Tệp 2.2","A"],"52":["Tệp 2.2","C"],"53":["Tệp 2.2","B"],"54":["Tệp 2.2","D"],"55":["Tệp 2.2","D"],"56":["Tệp 2.2","A"],"57":["Tệp 2.2","D"],"58":["Tệp 2.2","C"],"59":["Tệp 2.2","B"],"60":["Tệp 2.2","C"]}},{"id":"09","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.2":60},"keyed":{"1":["Tệp 2.2","C"],"2":["Tệp 2.2","B"],"3":["Tệp 2.2","C"],"4":["Tệp 2.2","C"],"5":["Tệp 2.2","B"],"6":["Tệp 2.2","B"],"7":["Tệp 2.2","B"],"8":["Tệp 2.2","D"],"9":["Tệp 2.2","A"],"10":["Tệp 2.2","A"],"11":["Tệp 2.2","D"],"12":["Tệp 2.2","B"],"13":["Tệp 2.2","A"],"14":["Tệp 2.2","C"],"15":["Tệp 2.2","B"],"16":["Tệp 2.2","A"],"17":["Tệp 2.2","D"],"18":["Tệp 2.2","C"],"19":["Tệp 2.2","A"],"20":["Tệp 2.2","A"],"21":["Tệp 2.2","A"],"22":["Tệp 2.2","D"],"23":["Tệp 2.2","A"],"24":["Tệp 2.2","C"],"25":["Tệp 2.2","D"],"26":["Tệp 2.2","B"],"27":["Tệp 2.2","C"],"28":["Tệp 2.2","C"],"29":["Tệp 2.2","D"],"30":["Tệp 2.2","B"],"31":["Tệp 2.2","A"],"32":["Tệp 2.2","A"],"33":["Tệp 2.2","D"],"34":["Tệp 2.2","B"],"35":["Tệp 2.2","D"],"36":["Tệp 2.2","A"],"37":["Tệp 2.2","A"],"38":["Tệp 2.2","B"],"39":["Tệp 2.2","C"],"40":["Tệp 2.2","C"],"41":["Tệp 2.2","D"],"42":["Tệp 2.2","C"],"43":["Tệp 2.2","C"],"44":["Tệp 2.2","C"],"45":["Tệp 2.2","D"],"46":["Tệp 2.2","B"],"47":["Tệp 2.2","D"],"48":["Tệp 2.2","D"],"49":["Tệp 2.2","B"],"50":["Tệp 2.2","A"],"51":["Tệp 2.2","D"],"52":["Tệp 2.2","B"],"53":["Tệp 2.2","A"],"54":["Tệp 2.2","C"],"55":["Tệp 2.2","D"],"56":["Tệp 2.2","B"],"57":["Tệp 2.2","D"],"58":["Tệp 2.2","C"],"59":["Tệp 2.2","B"],"60":["Tệp 2.2","A"]}},{"id":"10","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.2":60},"keyed":{"1":["Tệp 2.2","C"],"2":["Tệp 2.2","D"],"3":["Tệp 2.2","A"],"4":["Tệp 2.2","A"],"5":["Tệp 2.2","D"],"6":["Tệp 2.2","A"],"7":["Tệp 2.2","D"],"8":["Tệp 2.2","D"],"9":["Tệp 2.2","C"],"10":["Tệp 2.2","B"],"11":["Tệp 2.2","B"],"12":["Tệp 2.2","A"],"13":["Tệp 2.2","C"],"14":["Tệp 2.2","C"],"15":["Tệp 2.2","D"],"16":["Tệp 2.2","A"],"17":["Tệp 2.2","B"],"18":["Tệp 2.2","B"],"19":["Tệp 2.2","B"],"20":["Tệp 2.2","A"],"21":["Tệp 2.2","C"],"22":["Tệp 2.2","D"],"23":["Tệp 2.2","B"],"24":["Tệp 2.2","C"],"25":["Tệp 2.2","A"],"26":["Tệp 2.2","C"],"27":["Tệp 2.2","D"],"28":["Tệp 2.2","B"],"29":["Tệp 2.2","D"],"30":["Tệp 2.2","D"],"31":["Tệp 2.2","A"],"32":["Tệp 2.2","A"],"33":["Tệp 2.2","A"],"34":["Tệp 2.2","B"],"35":["Tệp 2.2","B"],"36":["Tệp 2.2","C"],"37":["Tệp 2.2","B"],"38":["Tệp 2.2","C"],"39":["Tệp 2.2","D"],"40":["Tệp 2.2","B"],"41":["Tệp 2.2","C"],"42":["Tệp 2.2","D"],"43":["Tệp 2.2","A"],"44":["Tệp 2.2","D"],"45":["Tệp 2.2","A"],"46":["Tệp 2.2","A"],"47":["Tệp 2.2","B"],"48":["Tệp 2.2","B"],"49":["Tệp 2.2","D"],"50":["Tệp 2.2","A"],"51":["Tệp 2.2","D"],"52":["Tệp 2.2","C"],"53":["Tệp 2.2","C"],"54":["Tệp 2.2","D"],"55":["Tệp 2.2","C"],"56":["Tệp 2.2","A"],"57":["Tệp 2.2","C"],"58":["Tệp 2.2","B"],"59":["Tệp 2.2","C"],"60":["Tệp 2.2","B"]}},{"id":"11","count":60,"missing":[],"nokey":[],"files":{"Tệp 2.2":60},"keyed":{"1":["Tệp 2.2","B"],"2":["Tệp 2.2","B"],"3":["Tệp 2.2","C"],"4":["Tệp 2.2","C"],"5":["Tệp 2.2","D"],"6":["Tệp 2.2","B"],"7":["Tệp 2.2","B"],"8":["Tệp 2.2","D"],"9":["Tệp 2.2","C"],"10":["Tệp 2.2","D"],"11":["Tệp 2.2","B"],"12":["Tệp 2.2","A"],"13":["Tệp 2.2","A"],"14":["Tệp 2.2","D"],"15":["Tệp 2.2","D"],"16":["Tệp 2.2","A"],"17":["Tệp 2.2","C"],"18":["Tệp 2.2","C"],"19":["Tệp 2.2","A"],"20":["Tệp 2.2","B"],"21":["Tệp 2.2","D"],"22":["Tệp 2.2","D"],"23":["Tệp 2.2","A"],"24":["Tệp 2.2","B"],"25":["Tệp 2.2","A"],"26":["Tệp 2.2","D"],"27":["Tệp 2.2","C"],"28":["Tệp 2.2","C"],"29":["Tệp 2.2","A"],"30":["Tệp 2.2","D"],"31":["Tệp 2.2","D"],"32":["Tệp 2.2","A"],"33":["Tệp 2.2","A"],"34":["Tệp 2.2","D"],"35":["Tệp 2.2","B"],"36":["Tệp 2.2","A"],"37":["Tệp 2.2","D"],"38":["Tệp 2.2","C"],"39":["Tệp 2.2","D"],"40":["Tệp 2.2","B"],"41":["Tệp 2.2","A"],"42":["Tệp 2.2","C"],"43":["Tệp 2.2","D"],"44":["Tệp 2.2","A"],"45":["Tệp 2.2","C"],"46":["Tệp 2.2","A"],"47":["Tệp 2.2","C"],"48":["Tệp 2.2","B"],"49":["Tệp 2.2","C"],"50":["Tệp 2.2","B"],"51":["Tệp 2.2","B"],"52":["Tệp 2.2","A"],"53":["Tệp 2.2","C"],"54":["Tệp 2.2","C"],"55":["Tệp 2.2","C"],"56":["Tệp 2.2","B"],"57":["Tệp 2.2","B"],"58":["Tệp 2.2","B"],"59":["Tệp 2.2","A"],"60":["Tệp 2.2","D"]}},{"id":"12","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.1":60},"keyed":{"1":["Tệp 3.1","A"],"2":["Tệp 3.1","C"],"3":["Tệp 3.1","C"],"4":["Tệp 3.1","B"],"5":["Tệp 3.1","A"],"6":["Tệp 3.1","A"],"7":["Tệp 3.1","A"],"8":["Tệp 3.1","D"],"9":["Tệp 3.1","A"],"10":["Tệp 3.1","D"],"11":["Tệp 3.1","B"],"12":["Tệp 3.1","B"],"13":["Tệp 3.1","D"],"14":["Tệp 3.1","B"],"15":["Tệp 3.1","C"],"16":["Tệp 3.1","C"],"17":["Tệp 3.1","B"],"18":["Tệp 3.1","A"],"19":["Tệp 3.1","C"],"20":["Tệp 3.1","D"],"21":["Tệp 3.1","A"],"22":["Tệp 3.1","D"],"23":["Tệp 3.1","C"],"24":["Tệp 3.1","D"],"25":["Tệp 3.1","D"],"26":["Tệp 3.1","B"],"27":["Tệp 3.1","C"],"28":["Tệp 3.1","A"],"29":["Tệp 3.1","C"],"30":["Tệp 3.1","A"],"31":["Tệp 3.1","C"],"32":["Tệp 3.1","B"],"33":["Tệp 3.1","D"],"34":["Tệp 3.1","C"],"35":["Tệp 3.1","C"],"36":["Tệp 3.1","A"],"37":["Tệp 3.1","B"],"38":["Tệp 3.1","C"],"39":["Tệp 3.1","B"],"40":["Tệp 3.1","A"],"41":["Tệp 3.1","A"],"42":["Tệp 3.1","B"],"43":["Tệp 3.1","D"],"44":["Tệp 3.1","A"],"45":["Tệp 3.1","B"],"46":["Tệp 3.1","D"],"47":["Tệp 3.1","D"],"48":["Tệp 3.1","B"],"49":["Tệp 3.1","D"],"50":["Tệp 3.1","B"],"51":["Tệp 3.1","B"],"52":["Tệp 3.1","A"],"53":["Tệp 3.1","D"],"54":["Tệp 3.1","D"],"55":["Tệp 3.1","B"],"56":["Tệp 3.1","C"],"57":["Tệp 3.1","A"],"58":["Tệp 3.1","C"],"59":["Tệp 3.1","C"],"60":["Tệp 3.1","D"]}},{"id":"13","count":50,"missing":[29,30,31,32,33,34,35,36,37,38],"nokey":[],"files":{"Tệp 3.1":50},"keyed":{"1":["Tệp 3.1","A"],"2":["Tệp 3.1","B"],"3":["Tệp 3.1","B"],"4":["Tệp 3.1","A"],"5":["Tệp 3.1","C"],"6":["Tệp 3.1","B"],"7":["Tệp 3.1","C"],"8":["Tệp 3.1","D"],"9":["Tệp 3.1","D"],"10":["Tệp 3.1","B"],"11":["Tệp 3.1","D"],"12":["Tệp 3.1","D"],"13":["Tệp 3.1","D"],"14":["Tệp 3.1","B"],"15":["Tệp 3.1","D"],"16":["Tệp 3.1","B"],"17":["Tệp 3.1","A"],"18":["Tệp 3.1","C"],"19":["Tệp 3.1","C"],"20":["Tệp 3.1","A"],"21":["Tệp 3.1","D"],"22":["Tệp 3.1","A"],"23":["Tệp 3.1","D"],"24":["Tệp 3.1","C"],"25":["Tệp 3.1","A"],"26":["Tệp 3.1","C"],"27":["Tệp 3.1","B"],"28":["Tệp 3.1","D"],"39":["Tệp 3.1","C"],"40":["Tệp 3.1","B"],"41":["Tệp 3.1","A"],"42":["Tệp 3.1","D"],"43":["Tệp 3.1","C"],"44":["Tệp 3.1","B"],"45":["Tệp 3.1","D"],"46":["Tệp 3.1","C"],"47":["Tệp 3.1","B"],"48":["Tệp 3.1","A"],"49":["Tệp 3.1","C"],"50":["Tệp 3.1","D"],"51":["Tệp 3.1","C"],"52":["Tệp 3.1","B"],"53":["Tệp 3.1","C"],"54":["Tệp 3.1","A"],"55":["Tệp 3.1","A"],"56":["Tệp 3.1","A"],"57":["Tệp 3.1","C"],"58":["Tệp 3.1","B"],"59":["Tệp 3.1","C"],"60":["Tệp 3.1","D"]}},{"id":"14","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.1":60},"keyed":{"1":["Tệp 3.1","A"],"2":["Tệp 3.1","B"],"3":["Tệp 3.1","C"],"4":["Tệp 3.1","B"],"5":["Tệp 3.1","B"],"6":["Tệp 3.1","B"],"7":["Tệp 3.1","D"],"8":["Tệp 3.1","C"],"9":["Tệp 3.1","C"],"10":["Tệp 3.1","C"],"11":["Tệp 3.1","A"],"12":["Tệp 3.1","D"],"13":["Tệp 3.1","A"],"14":["Tệp 3.1","D"],"15":["Tệp 3.1","B"],"16":["Tệp 3.1","C"],"17":["Tệp 3.1","D"],"18":["Tệp 3.1","C"],"19":["Tệp 3.1","B"],"20":["Tệp 3.1","C"],"21":["Tệp 3.1","C"],"22":["Tệp 3.1","B"],"23":["Tệp 3.1","B"],"24":["Tệp 3.1","A"],"25":["Tệp 3.1","B"],"26":["Tệp 3.1","B"],"27":["Tệp 3.1","B"],"28":["Tệp 3.1","D"],"29":["Tệp 3.1","A"],"30":["Tệp 3.1","D"],"31":["Tệp 3.1","B"],"32":["Tệp 3.1","A"],"33":["Tệp 3.1","D"],"34":["Tệp 3.1","C"],"35":["Tệp 3.1","D"],"36":["Tệp 3.1","D"],"37":["Tệp 3.1","C"],"38":["Tệp 3.1","C"],"39":["Tệp 3.1","A"],"40":["Tệp 3.1","D"],"41":["Tệp 3.1","A"],"42":["Tệp 3.1","C"],"43":["Tệp 3.1","B"],"44":["Tệp 3.1","A"],"45":["Tệp 3.1","A"],"46":["Tệp 3.1","C"],"47":["Tệp 3.1","A"],"48":["Tệp 3.1","A"],"49":["Tệp 3.1","D"],"50":["Tệp 3.1","D"],"51":["Tệp 3.1","D"],"52":["Tệp 3.1","A"],"53":["Tệp 3.1","A"],"54":["Tệp 3.1","B"],"55":["Tệp 3.1","C"],"56":["Tệp 3.1","B"],"57":["Tệp 3.1","D"],"58":["Tệp 3.1","A"],"59":["Tệp 3.1","C"],"60":["Tệp 3.1","D"]}},{"id":"15","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.1":10,"Tệp 3.2":50},"keyed":{"1":["Tệp 3.1","B"],"2":["Tệp 3.1","B"],"3":["Tệp 3.1","D"],"4":["Tệp 3.1","B"],"5":["Tệp 3.1","D"],"6":["Tệp 3.1","A"],"7":["Tệp 3.1","B"],"8":["Tệp 3.1","C"],"9":["Tệp 3.1","C"],"10":["Tệp 3.1","A"],"11":["Tệp 3.2","C"],"12":["Tệp 3.2","D"],"13":["Tệp 3.2","D"],"14":["Tệp 3.2","B"],"15":["Tệp 3.2","A"],"16":["Tệp 3.2","C"],"17":["Tệp 3.2","C"],"18":["Tệp 3.2","A"],"19":["Tệp 3.2","A"],"20":["Tệp 3.2","C"],"21":["Tệp 3.2","A"],"22":["Tệp 3.2","D"],"23":["Tệp 3.2","B"],"24":["Tệp 3.2","D"],"25":["Tệp 3.2","D"],"26":["Tệp 3.2","D"],"27":["Tệp 3.2","C"],"28":["Tệp 3.2","B"],"29":["Tệp 3.2","D"],"30":["Tệp 3.2","D"],"31":["Tệp 3.2","B"],"32":["Tệp 3.2","A"],"33":["Tệp 3.2","B"],"34":["Tệp 3.2","C"],"35":["Tệp 3.2","C"],"36":["Tệp 3.2","A"],"37":["Tệp 3.2","C"],"38":["Tệp 3.2","A"],"39":["Tệp 3.2","B"],"40":["Tệp 3.2","B"],"41":["Tệp 3.2","C"],"42":["Tệp 3.2","C"],"43":["Tệp 3.2","C"],"44":["Tệp 3.2","A"],"45":["Tệp 3.2","D"],"46":["Tệp 3.2","B"],"47":["Tệp 3.2","A"],"48":["Tệp 3.2","D"],"49":["Tệp 3.2","A"],"50":["Tệp 3.2","B"],"51":["Tệp 3.2","D"],"52":["Tệp 3.2","C"],"53":["Tệp 3.2","C"],"54":["Tệp 3.2","B"],"55":["Tệp 3.2","A"],"56":["Tệp 3.2","A"],"57":["Tệp 3.2","D"],"58":["Tệp 3.2","A"],"59":["Tệp 3.2","D"],"60":["Tệp 3.2","B"]}},{"id":"16","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.2":60},"keyed":{"1":["Tệp 3.2","A"],"2":["Tệp 3.2","A"],"3":["Tệp 3.2","D"],"4":["Tệp 3.2","B"],"5":["Tệp 3.2","D"],"6":["Tệp 3.2","B"],"7":["Tệp 3.2","A"],"8":["Tệp 3.2","C"],"9":["Tệp 3.2","D"],"10":["Tệp 3.2","D"],"11":["Tệp 3.2","B"],"12":["Tệp 3.2","D"],"13":["Tệp 3.2","A"],"14":["Tệp 3.2","D"],"15":["Tệp 3.2","C"],"16":["Tệp 3.2","C"],"17":["Tệp 3.2","C"],"18":["Tệp 3.2","C"],"19":["Tệp 3.2","D"],"20":["Tệp 3.2","D"],"21":["Tệp 3.2","D"],"22":["Tệp 3.2","D"],"23":["Tệp 3.2","C"],"24":["Tệp 3.2","A"],"25":["Tệp 3.2","C"],"26":["Tệp 3.2","B"],"27":["Tệp 3.2","C"],"28":["Tệp 3.2","B"],"29":["Tệp 3.2","A"],"30":["Tệp 3.2","B"],"31":["Tệp 3.2","A"],"32":["Tệp 3.2","B"],"33":["Tệp 3.2","B"],"34":["Tệp 3.2","C"],"35":["Tệp 3.2","A"],"36":["Tệp 3.2","D"],"37":["Tệp 3.2","B"],"38":["Tệp 3.2","B"],"39":["Tệp 3.2","A"],"40":["Tệp 3.2","A"],"41":["Tệp 3.2","D"],"42":["Tệp 3.2","A"],"43":["Tệp 3.2","C"],"44":["Tệp 3.2","C"],"45":["Tệp 3.2","A"],"46":["Tệp 3.2","A"],"47":["Tệp 3.2","B"],"48":["Tệp 3.2","C"],"49":["Tệp 3.2","B"],"50":["Tệp 3.2","C"],"51":["Tệp 3.2","A"],"52":["Tệp 3.2","A"],"53":["Tệp 3.2","C"],"54":["Tệp 3.2","D"],"55":["Tệp 3.2","B"],"56":["Tệp 3.2","D"],"57":["Tệp 3.2","D"],"58":["Tệp 3.2","B"],"59":["Tệp 3.2","B"],"60":["Tệp 3.2","C"]}},{"id":"17","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.2":60},"keyed":{"1":["Tệp 3.2","B"],"2":["Tệp 3.2","D"],"3":["Tệp 3.2","A"],"4":["Tệp 3.2","A"],"5":["Tệp 3.2","C"],"6":["Tệp 3.2","A"],"7":["Tệp 3.2","A"],"8":["Tệp 3.2","D"],"9":["Tệp 3.2","A"],"10":["Tệp 3.2","C"],"11":["Tệp 3.2","C"],"12":["Tệp 3.2","C"],"13":["Tệp 3.2","A"],"14":["Tệp 3.2","D"],"15":["Tệp 3.2","D"],"16":["Tệp 3.2","C"],"17":["Tệp 3.2","D"],"18":["Tệp 3.2","C"],"19":["Tệp 3.2","D"],"20":["Tệp 3.2","D"],"21":["Tệp 3.2","C"],"22":["Tệp 3.2","B"],"23":["Tệp 3.2","C"],"24":["Tệp 3.2","A"],"25":["Tệp 3.2","C"],"26":["Tệp 3.2","C"],"27":["Tệp 3.2","C"],"28":["Tệp 3.2","A"],"29":["Tệp 3.2","B"],"30":["Tệp 3.2","D"],"31":["Tệp 3.2","A"],"32":["Tệp 3.2","D"],"33":["Tệp 3.2","D"],"34":["Tệp 3.2","C"],"35":["Tệp 3.2","B"],"36":["Tệp 3.2","A"],"37":["Tệp 3.2","B"],"38":["Tệp 3.2","B"],"39":["Tệp 3.2","B"],"40":["Tệp 3.2","D"],"41":["Tệp 3.2","D"],"42":["Tệp 3.2","A"],"43":["Tệp 3.2","B"],"44":["Tệp 3.2","B"],"45":["Tệp 3.2","D"],"46":["Tệp 3.2","A"],"47":["Tệp 3.2","B"],"48":["Tệp 3.2","A"],"49":["Tệp 3.2","A"],"50":["Tệp 3.2","B"],"51":["Tệp 3.2","B"],"52":["Tệp 3.2","B"],"53":["Tệp 3.2","B"],"54":["Tệp 3.2","B"],"55":["Tệp 3.2","D"],"56":["Tệp 3.2","D"],"57":["Tệp 3.2","C"],"58":["Tệp 3.2","A"],"59":["Tệp 3.2","C"],"60":["Tệp 3.2","C"]}},{"id":"18","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.2":60},"keyed":{"1":["Tệp 3.2","C"],"2":["Tệp 3.2","C"],"3":["Tệp 3.2","D"],"4":["Tệp 3.2","C"],"5":["Tệp 3.2","B"],"6":["Tệp 3.2","C"],"7":["Tệp 3.2","A"],"8":["Tệp 3.2","B"],"9":["Tệp 3.2","C"],"10":["Tệp 3.2","B"],"11":["Tệp 3.2","A"],"12":["Tệp 3.2","B"],"13":["Tệp 3.2","C"],"14":["Tệp 3.2","B"],"15":["Tệp 3.2","C"],"16":["Tệp 3.2","A"],"17":["Tệp 3.2","B"],"18":["Tệp 3.2","C"],"19":["Tệp 3.2","A"],"20":["Tệp 3.2","B"],"21":["Tệp 3.2","B"],"22":["Tệp 3.2","D"],"23":["Tệp 3.2","A"],"24":["Tệp 3.2","B"],"25":["Tệp 3.2","C"],"26":["Tệp 3.2","A"],"27":["Tệp 3.2","D"],"28":["Tệp 3.2","C"],"29":["Tệp 3.2","B"],"30":["Tệp 3.2","A"],"31":["Tệp 3.2","C"],"32":["Tệp 3.2","A"],"33":["Tệp 3.2","D"],"34":["Tệp 3.2","D"],"35":["Tệp 3.2","A"],"36":["Tệp 3.2","A"],"37":["Tệp 3.2","B"],"38":["Tệp 3.2","C"],"39":["Tệp 3.2","D"],"40":["Tệp 3.2","A"],"41":["Tệp 3.2","B"],"42":["Tệp 3.2","A"],"43":["Tệp 3.2","D"],"44":["Tệp 3.2","A"],"45":["Tệp 3.2","C"],"46":["Tệp 3.2","D"],"47":["Tệp 3.2","D"],"48":["Tệp 3.2","C"],"49":["Tệp 3.2","B"],"50":["Tệp 3.2","D"],"51":["Tệp 3.2","D"],"52":["Tệp 3.2","B"],"53":["Tệp 3.2","D"],"54":["Tệp 3.2","D"],"55":["Tệp 3.2","D"],"56":["Tệp 3.2","D"],"57":["Tệp 3.2","A"],"58":["Tệp 3.2","C"],"59":["Tệp 3.2","B"],"60":["Tệp 3.2","A"]}},{"id":"19","count":36,"missing":[37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60],"nokey":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36],"files":{"Tệp 3.2":36},"keyed":{}},{"id":"20","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.2":60},"keyed":{"1":["Tệp 3.2","A"],"2":["Tệp 3.2","C"],"3":["Tệp 3.2","B"],"4":["Tệp 3.2","C"],"5":["Tệp 3.2","B"],"6":["Tệp 3.2","C"],"7":["Tệp 3.2","D"],"8":["Tệp 3.2","B"],"9":["Tệp 3.2","D"],"10":["Tệp 3.2","D"],"11":["Tệp 3.2","B"],"12":["Tệp 3.2","B"],"13":["Tệp 3.2","C"],"14":["Tệp 3.2","C"],"15":["Tệp 3.2","A"],"16":["Tệp 3.2","A"],"17":["Tệp 3.2","A"],"18":["Tệp 3.2","D"],"19":["Tệp 3.2","A"],"20":["Tệp 3.2","B"],"21":["Tệp 3.2","D"],"22":["Tệp 3.2","C"],"23":["Tệp 3.2","A"],"24":["Tệp 3.2","B"],"25":["Tệp 3.2","C"],"26":["Tệp 3.2","A"],"27":["Tệp 3.2","C"],"28":["Tệp 3.2","C"],"29":["Tệp 3.2","C"],"30":["Tệp 3.2","B"],"31":["Tệp 3.2","A"],"32":["Tệp 3.2","A"],"33":["Tệp 3.2","A"],"34":["Tệp 3.2","B"],"35":["Tệp 3.2","A"],"36":["Tệp 3.2","C"],"37":["Tệp 3.2","D"],"38":["Tệp 3.2","D"],"39":["Tệp 3.2","D"],"40":["Tệp 3.2","D"],"41":["Tệp 3.2","D"],"42":["Tệp 3.2","C"],"43":["Tệp 3.2","A"],"44":["Tệp 3.2","B"],"45":["Tệp 3.2","C"],"46":["Tệp 3.2","B"],"47":["Tệp 3.2","C"],"48":["Tệp 3.2","B"],"49":["Tệp 3.2","B"],"50":["Tệp 3.2","D"],"51":["Tệp 3.2","A"],"52":["Tệp 3.2","D"],"53":["Tệp 3.2","D"],"54":["Tệp 3.2","D"],"55":["Tệp 3.2","B"],"56":["Tệp 3.2","A"],"57":["Tệp 3.2","D"],"58":["Tệp 3.2","A"],"59":["Tệp 3.2","B"],"60":["Tệp 3.2","C"]}},{"id":"21","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.2":60},"keyed":{"1":["Tệp 3.2","A"],"2":["Tệp 3.2","A"],"3":["Tệp 3.2","B"],"4":["Tệp 3.2","B"],"5":["Tệp 3.2","D"],"6":["Tệp 3.2","B"],"7":["Tệp 3.2","C"],"8":["Tệp 3.2","B"],"9":["Tệp 3.2","C"],"10":["Tệp 3.2","A"],"11":["Tệp 3.2","C"],"12":["Tệp 3.2","A"],"13":["Tệp 3.2","D"],"14":["Tệp 3.2","D"],"15":["Tệp 3.2","A"],"16":["Tệp 3.2","D"],"17":["Tệp 3.2","A"],"18":["Tệp 3.2","C"],"19":["Tệp 3.2","D"],"20":["Tệp 3.2","A"],"21":["Tệp 3.2","A"],"22":["Tệp 3.2","C"],"23":["Tệp 3.2","D"],"24":["Tệp 3.2","C"],"25":["Tệp 3.2","A"],"26":["Tệp 3.2","C"],"27":["Tệp 3.2","A"],"28":["Tệp 3.2","B"],"29":["Tệp 3.2","D"],"30":["Tệp 3.2","B"],"31":["Tệp 3.2","A"],"32":["Tệp 3.2","A"],"33":["Tệp 3.2","B"],"34":["Tệp 3.2","D"],"35":["Tệp 3.2","A"],"36":["Tệp 3.2","C"],"37":["Tệp 3.2","B"],"38":["Tệp 3.2","D"],"39":["Tệp 3.2","C"],"40":["Tệp 3.2","D"],"41":["Tệp 3.2","D"],"42":["Tệp 3.2","D"],"43":["Tệp 3.2","C"],"44":["Tệp 3.2","D"],"45":["Tệp 3.2","B"],"46":["Tệp 3.2","B"],"47":["Tệp 3.2","B"],"48":["Tệp 3.2","C"],"49":["Tệp 3.2","B"],"50":["Tệp 3.2","B"],"51":["Tệp 3.2","B"],"52":["Tệp 3.2","A"],"53":["Tệp 3.2","D"],"54":["Tệp 3.2","C"],"55":["Tệp 3.2","C"],"56":["Tệp 3.2","D"],"57":["Tệp 3.2","B"],"58":["Tệp 3.2","C"],"59":["Tệp 3.2","C"],"60":["Tệp 3.2","A"]}},{"id":"22","count":60,"missing":[],"nokey":[],"files":{"Tệp 3.2":60},"keyed":{"1":["Tệp 3.2","D"],"2":["Tệp 3.2","A"],"3":["Tệp 3.2","B"],"4":["Tệp 3.2","B"],"5":["Tệp 3.2","C"],"6":["Tệp 3.2","D"],"7":["Tệp 3.2","D"],"8":["Tệp 3.2","B"],"9":["Tệp 3.2","C"],"10":["Tệp 3.2","D"],"11":["Tệp 3.2","D"],"12":["Tệp 3.2","A"],"13":["Tệp 3.2","B"],"14":["Tệp 3.2","A"],"15":["Tệp 3.2","A"],"16":["Tệp 3.2","C"],"17":["Tệp 3.2","A"],"18":["Tệp 3.2","B"],"19":["Tệp 3.2","A"],"20":["Tệp 3.2","A"],"21":["Tệp 3.2","C"],"22":["Tệp 3.2","C"],"23":["Tệp 3.2","A"],"24":["Tệp 3.2","D"],"25":["Tệp 3.2","D"],"26":["Tệp 3.2","A"],"27":["Tệp 3.2","B"],"28":["Tệp 3.2","B"],"29":["Tệp 3.2","D"],"30":["Tệp 3.2","C"],"31":["Tệp 3.2","C"],"32":["Tệp 3.2","D"],"33":["Tệp 3.2","C"],"34":["Tệp 3.2","B"],"35":["Tệp 3.2","A"],"36":["Tệp 3.2","C"],"37":["Tệp 3.2","C"],"38":["Tệp 3.2","D"],"39":["Tệp 3.2","B"],"40":["Tệp 3.2","A"],"41":["Tệp 3.2","C"],"42":["Tệp 3.2","D"],"43":["Tệp 3.2","B"],"44":["Tệp 3.2","A"],"45":["Tệp 3.2","C"],"46":["Tệp 3.2","B"],"47":["Tệp 3.2","D"],"48":["Tệp 3.2","D"],"49":["Tệp 3.2","B"],"50":["Tệp 3.2","C"],"51":["Tệp 3.2","B"],"52":["Tệp 3.2","D"],"53":["Tệp 3.2","B"],"54":["Tệp 3.2","D"],"55":["Tệp 3.2","C"],"56":["Tệp 3.2","A"],"57":["Tệp 3.2","A"],"58":["Tệp 3.2","B"],"59":["Tệp 3.2","C"],"60":["Tệp 3.2","A"]}},{"id":"L2312","label":"Đề 23/12 · Bài 1 Lý thuyết","count":60,"missing":[],"nokey":[],"files":{"23/12 Bài 1 Lý thuyết":60},"keyed":{"1":["23/12 Bài 1 Lý thuyết","C"],"2":["23/12 Bài 1 Lý thuyết","B"],"3":["23/12 Bài 1 Lý thuyết","A"],"4":["23/12 Bài 1 Lý thuyết","B"],"5":["23/12 Bài 1 Lý thuyết","B"],"6":["23/12 Bài 1 Lý thuyết","B"],"7":["23/12 Bài 1 Lý thuyết","D"],"8":["23/12 Bài 1 Lý thuyết","B"],"9":["23/12 Bài 1 Lý thuyết","B"],"10":["23/12 Bài 1 Lý thuyết","B"],"11":["23/12 Bài 1 Lý thuyết","B"],"12":["23/12 Bài 1 Lý thuyết","B"],"13":["23/12 Bài 1 Lý thuyết","B"],"14":["23/12 Bài 1 Lý thuyết","C"],"15":["23/12 Bài 1 Lý thuyết","B"],"16":["23/12 Bài 1 Lý thuyết","B"],"17":["23/12 Bài 1 Lý thuyết","B"],"18":["23/12 Bài 1 Lý thuyết","B"],"19":["23/12 Bài 1 Lý thuyết","B"],"20":["23/12 Bài 1 Lý thuyết","B"],"21":["23/12 Bài 1 Lý thuyết","A"],"22":["23/12 Bài 1 Lý thuyết","A"],"23":["23/12 Bài 1 Lý thuyết","A"],"24":["23/12 Bài 1 Lý thuyết","C"],"25":["23/12 Bài 1 Lý thuyết","B"],"26":["23/12 Bài 1 Lý thuyết","B"],"27":["23/12 Bài 1 Lý thuyết","B"],"28":["23/12 Bài 1 Lý thuyết","A"],"29":["23/12 Bài 1 Lý thuyết","A"],"30":["23/12 Bài 1 Lý thuyết","A"],"31":["23/12 Bài 1 Lý thuyết","A"],"32":["23/12 Bài 1 Lý thuyết","A"],"33":["23/12 Bài 1 Lý thuyết","B"],"34":["23/12 Bài 1 Lý thuyết","B"],"35":["23/12 Bài 1 Lý thuyết","C"],"36":["23/12 Bài 1 Lý thuyết","B"],"37":["23/12 Bài 1 Lý thuyết","C"],"38":["23/12 Bài 1 Lý thuyết","B"],"39":["23/12 Bài 1 Lý thuyết","B"],"40":["23/12 Bài 1 Lý thuyết","B"],"41":["23/12 Bài 1 Lý thuyết","B"],"42":["23/12 Bài 1 Lý thuyết","B"],"43":["23/12 Bài 1 Lý thuyết","A"],"44":["23/12 Bài 1 Lý thuyết","B"],"45":["23/12 Bài 1 Lý thuyết","A"],"46":["23/12 Bài 1 Lý thuyết","B"],"47":["23/12 Bài 1 Lý thuyết","B"],"48":["23/12 Bài 1 Lý thuyết","B"],"49":["23/12 Bài 1 Lý thuyết","A"],"50":["23/12 Bài 1 Lý thuyết","A"],"51":["23/12 Bài 1 Lý thuyết","B"],"52":["23/12 Bài 1 Lý thuyết","B"],"53":["23/12 Bài 1 Lý thuyết","A"],"54":["23/12 Bài 1 Lý thuyết","A"],"55":["23/12 Bài 1 Lý thuyết","A"],"56":["23/12 Bài 1 Lý thuyết","B"],"57":["23/12 Bài 1 Lý thuyết","B"],"58":["23/12 Bài 1 Lý thuyết","A"],"59":["23/12 Bài 1 Lý thuyết","B"],"60":["23/12 Bài 1 Lý thuyết","A"]}},{"id":"K2312","label":"Đề 23/12 · Bài 2 Kỹ năng","count":60,"missing":[],"nokey":[],"files":{"23/12 Bài 2 Kỹ năng":60},"keyed":{"1":["23/12 Bài 2 Kỹ năng","B"],"2":["23/12 Bài 2 Kỹ năng","A"],"3":["23/12 Bài 2 Kỹ năng","B"],"4":["23/12 Bài 2 Kỹ năng","B"],"5":["23/12 Bài 2 Kỹ năng","B"],"6":["23/12 Bài 2 Kỹ năng","B"],"7":["23/12 Bài 2 Kỹ năng","B"],"8":["23/12 Bài 2 Kỹ năng","B"],"9":["23/12 Bài 2 Kỹ năng","B"],"10":["23/12 Bài 2 Kỹ năng","A"],"11":["23/12 Bài 2 Kỹ năng","A"],"12":["23/12 Bài 2 Kỹ năng","B"],"13":["23/12 Bài 2 Kỹ năng","B"],"14":["23/12 Bài 2 Kỹ năng","B"],"15":["23/12 Bài 2 Kỹ năng","A"],"16":["23/12 Bài 2 Kỹ năng","A"],"17":["23/12 Bài 2 Kỹ năng","B"],"18":["23/12 Bài 2 Kỹ năng","B"],"19":["23/12 Bài 2 Kỹ năng","A"],"20":["23/12 Bài 2 Kỹ năng","B"],"21":["23/12 Bài 2 Kỹ năng","B"],"22":["23/12 Bài 2 Kỹ năng","B"],"23":["23/12 Bài 2 Kỹ năng","B"],"24":["23/12 Bài 2 Kỹ năng","B"],"25":["23/12 Bài 2 Kỹ năng","B"],"26":["23/12 Bài 2 Kỹ năng","B"],"27":["23/12 Bài 2 Kỹ năng","A"],"28":["23/12 Bài 2 Kỹ năng","A"],"29":["23/12 Bài 2 Kỹ năng","A"],"30":["23/12 Bài 2 Kỹ năng","B"],"31":["23/12 Bài 2 Kỹ năng","B"],"32":["23/12 Bài 2 Kỹ năng","B"],"33":["23/12 Bài 2 Kỹ năng","A"],"34":["23/12 Bài 2 Kỹ năng","A"],"35":["23/12 Bài 2 Kỹ năng","A"],"36":["23/12 Bài 2 Kỹ năng","A"],"37":["23/12 Bài 2 Kỹ năng","A"],"38":["23/12 Bài 2 Kỹ năng","A"],"39":["23/12 Bài 2 Kỹ năng","B"],"40":["23/12 Bài 2 Kỹ năng","A"],"41":["23/12 Bài 2 Kỹ năng","B"],"42":["23/12 Bài 2 Kỹ năng","B"],"43":["23/12 Bài 2 Kỹ năng","B"],"44":["23/12 Bài 2 Kỹ năng","B"],"45":["23/12 Bài 2 Kỹ năng","B"],"46":["23/12 Bài 2 Kỹ năng","A"],"47":["23/12 Bài 2 Kỹ năng","B"],"48":["23/12 Bài 2 Kỹ năng","A"],"49":["23/12 Bài 2 Kỹ năng","B"],"50":["23/12 Bài 2 Kỹ năng","B"],"51":["23/12 Bài 2 Kỹ năng","B"],"52":["23/12 Bài 2 Kỹ năng","A"],"53":["23/12 Bài 2 Kỹ năng","B"],"54":["23/12 Bài 2 Kỹ năng","B"],"55":["23/12 Bài 2 Kỹ năng","B"],"56":["23/12 Bài 2 Kỹ năng","B"],"57":["23/12 Bài 2 Kỹ năng","B"],"58":["23/12 Bài 2 Kỹ năng","B"],"59":["23/12 Bài 2 Kỹ năng","A"],"60":["23/12 Bài 2 Kỹ năng","B"]}}];</script>
 <script>
 const FILES=["Tệp 1","Tệp 2.1","Tệp 2.2","Tệp 3.1","Tệp 3.2","23/12 Bài 1 Lý thuyết","23/12 Bài 2 Kỹ năng"],KEY="tncc-v1",L="ABCD";
@@ -89,28 +374,37 @@ function tally(m,f){let ok=0,no=0,n=0;for(const q in m.keyed){const[qf,k]=m.keye
 const sum=(f)=>META.reduce((a,m)=>{const t=tally(m,f);a.ok+=t.ok;a.no+=t.no;a.n+=t.n;return a},{ok:0,no:0,n:0});
 function scores(){
  const t=sum();const all=META.reduce((a,m)=>a+m.count,0);
- $("total").innerHTML="Số câu đúng: <b>"+t.ok+"</b> / "+t.n;
+ $("total").innerHTML="Số câu đúng: <b>"+t.ok+"</b><span> / "+t.n+"</span>";
+ const pct=t.n?t.ok/t.n*100:0;
+ $("rbar").style.width=pct+"%";
+ $("rpct").textContent=(pct&&pct<10?pct.toFixed(1).replace(".",","):Math.round(pct))+"%";
+ $("s-ok").textContent=t.ok;$("s-no").textContent=t.no;$("s-rest").textContent=t.n-t.ok-t.no;
+ $("hfill").style.transform="scaleX("+(t.n?(t.ok+t.no)/t.n:0)+")";
+ const keep=[$("files").scrollLeft,$("exams").scrollLeft];
  $("totalsub").textContent="Đã chấm "+(t.ok+t.no)+" câu · sai "+t.no+" · "+(all-t.n)+" câu không có đáp án trong tài liệu (không tính)";
- $("files").replaceChildren(...FILES.map(f=>{const s=sum(f),b=el("button",f===file?"on":"",f);b.append(el("small","",s.ok+" / "+s.n+" đúng"));b.onclick=()=>{file=f;const m=META.find(m=>inFile(m,f));show(m.id)};return b}));
- $("exams").replaceChildren(...META.filter(m=>inFile(m,file)).map(m=>{const s=tally(m,file),b=el("button",m.id===cur?"on":"",m.label||"Đề "+m.id);b.append(el("small","",s.ok+" / "+s.n));b.onclick=()=>show(m.id);return b}));
+ $("files").replaceChildren(...FILES.map(f=>{const s=sum(f),b=el("button",f===file?"on":"",f);b.append(el("small","",s.ok+" / "+s.n+" đúng"),meter(s));b.setAttribute("aria-pressed",f===file);b.onclick=()=>{file=f;const m=META.find(m=>inFile(m,f));show(m.id)};return b}));
+ $("exams").replaceChildren(...META.filter(m=>inFile(m,file)).map(m=>{const s=tally(m,file),b=el("button",m.id===cur?"on":"",m.label||"Đề "+m.id);b.append(el("small","",s.ok+" / "+s.n),meter(s));b.setAttribute("aria-pressed",m.id===cur);b.onclick=()=>show(m.id);return b}));
+ ["files","exams"].forEach((id,i)=>{const box=$(id);box.scrollLeft=keep[i];const on=box.querySelector(".on");if(on&&(on.offsetLeft<box.scrollLeft||on.offsetLeft+on.offsetWidth>box.scrollLeft+box.clientWidth))box.scrollLeft=on.offsetLeft-box.offsetLeft-14});
  const m=META.find(m=>m.id===cur),x=tally(m);
  $("extitle").textContent=(m.label||"Mã đề "+m.id)+": đúng "+x.ok+" / "+x.n+" câu"+(x.no?" · sai "+x.no:"");
  [...$("grid").children].forEach(b=>{const q=b.dataset.n,k=m.keyed[q];const j=k?judge((st[cur]||{})[q],k[1]):0;b.className=!k?"na":j>0?"ok":j<0?"no":""});
+ syncDock();
 }
 function card(q){
- const d=el("div","q");d.id="q"+q.n;
+ const d=el("div","q");d.id="q"+q.n;d.dataset.n=q.n;
+ const top=qtop("Câu "+q.n,q);d.append(top);
  if(q.cut)d.append(el("div","warn","⚠ Trang ngay sau câu này không có trong tài liệu, nội dung câu có thể chưa đủ."));
- if(q.t){const tx=el("div","qt");tx.append(el("div","qh","Câu "+q.n+": "+q.t));for(const c of L)tx.append(el("div","qo",c+". "+q.o[c]));d.append(tx)}else{const img=el("img");img.src=q.img;img.alt="Câu "+q.n;const pic=el("div","pic");pic.append(img);img.onclick=()=>pic.classList.toggle("z");d.append(pic,el("div","hint","Chạm vào đề để phóng to hoặc thu nhỏ."))}
+ body(q,d,top,q.n);
  const o=el("div","opts"),msg=el("div","msg"),ex=el("div","ex"),foot=el("div","row");
  const boxes=[...L].map(c=>{const l=el("label"),i=el("input");i.type="checkbox";i.value=c;l.append(i,document.createTextNode(c));o.append(l);
   i.onchange=()=>{const s=st[cur]=st[cur]||{};let v=s[q.n]||"";
    if(q.k.length>1||!i.checked)v=i.checked?[...new Set(v+c)].sort().join(""):v.replace(c,"");else v=c;
-   s[q.n]=v;save();paint();scores()};return[l,i]});
+   s[q.n]=v;save();paint();scores();react(d,l,judge(v,q.k))};return[l,i]});
  const again=el("button","","Làm lại câu này");again.onclick=()=>{delete (st[cur]||{})[q.n];save();paint();scores()};
- foot.append(el("span","sub",q.f+(q.p?" · trang "+q.p+" của tệp":"")+(q.k.length>1?" · câu này có nhiều đáp án, hãy chọn đủ":"")),again);
+ foot.append(el("span","sub",q.f+(q.p?" · trang "+q.p+" của tệp":"")+""),again);
  function paint(){
   const v=(st[cur]||{})[q.n]||"",j=judge(v,q.k),done=j!==0;
-  d.className="q"+(j>0?" ok":j<0?" no":"");
+  d.classList.toggle("ok",j>0);d.classList.toggle("no",j<0);
   boxes.forEach(([l,i])=>{const c=i.value;i.checked=v.includes(c);i.disabled=done;l.className="";
    if(q.k&&v.includes(c))l.className=q.k.includes(c)?"ok":"no";else if(done&&q.k.includes(c))l.className="key"});
   msg.className="msg"+(j>0?" ok":j<0?" no":"");
@@ -128,16 +422,136 @@ async function show(id){
  if(m.missing.length)notes.push("Thiếu trang: không có đề câu "+ranges(m.missing)+".");
  if(m.nokey.length)notes.push("Không có đáp án: câu "+ranges(m.nokey)+".");
  $("exnote").textContent=notes.join(" ");
- $("grid").replaceChildren();$("list").replaceChildren(el("div","box","Đang tải…"));scores();
+ setFilter("all",true);$("grid").replaceChildren();$("list").replaceChildren(el("div","skel"),el("div","skel"));scores();
  try{await load(id)}catch(e){$("list").replaceChildren(el("div","box","Không tải được dữ liệu đề "+id+"."));return}
  if(cur!==id)return;
  $("list").replaceChildren(...DE[id].map(card));
- $("grid").replaceChildren(...DE[id].map(q=>{const b=el("button","",q.n);b.dataset.n=q.n;b.onclick=()=>$("q"+q.n).scrollIntoView({behavior:"smooth"});return b}));
- scores();
+ $("grid").replaceChildren(...DE[id].map(q=>{const b=el("button","",q.n);b.dataset.n=q.n;b.onclick=()=>goQ(q.n);return b}));
+ reveal($("list"));idx=0;scores();
 }
 function ranges(a){const r=[];for(const n of a){const l=r[r.length-1];if(l&&n===l[1]+1)l[1]=n;else r.push([n,n])}return r.map(([x,y])=>x===y?x:x+"–"+y).join(", ")}
-function step(d){const i=META.findIndex(m=>m.id===cur),m=META[(i+d+META.length)%META.length];show(m.id);scrollTo(0,0)}
+function step(d){const i=META.findIndex(m=>m.id===cur),m=META[(i+d+META.length)%META.length];show(m.id);$("picker").scrollIntoView()}
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+// ===== GIAO DIỆN: hiệu ứng, lọc câu, điều hướng =====
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+const scrollMode=()=>calm.matches?"auto":"smooth";
+function meter(s){const m=el("span","bar"),i=el("i");i.style.width=(s.n?s.ok/s.n*100:0)+"%";m.append(i);return m}
+function qtop(title,q){
+ const t=el("div","qtop");t.append(el("span","badge",title));
+ if(q.k&&q.k.length>1)t.append(el("span","badge multi","Nhiều đáp án, hãy chọn đủ"));
+ return t;
+}
+function body(q,d,top,num){
+ if(q.t){const tx=el("div","qt");tx.append(el("div","qh",q.t));for(const c of L){const r=el("div","qo");r.append(el("b","",c+"."),el("span","",q.o[c]));tx.append(r)}d.append(tx);return}
+ const img=el("img");img.src=q.img;img.alt=num?"Câu "+num:"Nội dung câu hỏi";
+ const pic=el("div","pic");pic.append(img);
+ const z=el("button","zoom","Phóng to đề");z.type="button";
+ const flip=()=>{z.textContent=pic.classList.toggle("z")?"Thu nhỏ đề":"Phóng to đề"};
+ img.onclick=z.onclick=flip;top.append(z);d.append(pic);
+}
+// thẻ trượt vào khi cuộn tới
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}}),{rootMargin:"0px 0px -5% 0px"}):null;
+function reveal(box){if(!io||calm.matches)return;for(const c of box.querySelectorAll(".q")){if(c.getBoundingClientRect().top>innerHeight){c.classList.add("pre");io.observe(c)}}}
+// pháo giấy
+const fx=$("fx"),g=fx.getContext("2d");let bits=[],raf=0;
+function burst(x,y,n,power){
+ if(calm.matches)return;
+ if(!raf){fx.width=innerWidth;fx.height=innerHeight}
+ const col=["#4f46e5","#c026d3","#f59e0b","#10b981","#0ea5e9"];
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(2+Math.random()*5)*power;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4*power,s:5+Math.random()*5,r:Math.random()*6,life:60+Math.random()*30,c:col[i%col.length]})}
+ if(!raf)raf=requestAnimationFrame(frame);
+}
+function frame(){
+ g.clearRect(0,0,fx.width,fx.height);
+ bits=bits.filter(p=>p.life-->0&&p.y<fx.height+20);
+ for(const p of bits){p.vx*=.98;p.vy=p.vy*.98+.28;p.x+=p.vx;p.y+=p.vy;p.r+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=Math.min(1,p.life/25);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()}
+ raf=bits.length?requestAnimationFrame(frame):0;
+}
+function react(card,label,j){
+ if(j>0){const r=label.getBoundingClientRect();burst(r.left+r.width/2,r.top,28,1)}
+ if(j<0){card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake")}
+}
+// lọc câu (chỉ áp dụng lúc bấm, để câu vừa trả lời không biến mất ngay)
+function setFilter(f,silent){
+ for(const b of $("filter").children)b.setAttribute("aria-pressed",b.dataset.f===f);
+ let seen=0,total=0;
+ for(const c of $("list").querySelectorAll(".q")){total++;
+  const keep=f==="all"||(f==="wrong"?c.classList.contains("no"):!c.classList.contains("ok")&&!c.classList.contains("no")&&!!META.find(m=>m.id===cur).keyed[c.dataset.n]);
+  c.hidden=!keep;if(keep){seen++;if(f!=="all")c.classList.remove("pre")}}
+ $("nomatch").hidden=silent||!total||seen>0;
+ $("nomatch").textContent=f==="wrong"?"Đề này chưa có câu nào sai.":"Bạn đã làm hết các câu của đề này.";
+ if(!silent){idx=0;syncDock()}
+}
+for(const b of $("filter").children)b.onclick=()=>setFilter(b.dataset.f);
+// điều hướng từng câu
+let idx=0,lock=0,queued=false;
+const testing=()=>document.body.classList.contains("testing");
+const cards=()=>[...$(testing()?"tlist":"list").querySelectorAll(".q")].filter(c=>!c.hidden);
+function mark(){
+ const cs=cards();idx=Math.max(0,Math.min(idx,cs.length-1));
+ document.querySelectorAll(".q.cur").forEach(c=>c.classList.remove("cur"));
+ if(cs[idx])cs[idx].classList.add("cur");
+ for(const b of $("grid").children)b.classList.toggle("here",!testing()&&!!cs[idx]&&b.dataset.n===cs[idx].dataset.n);
+ $("dtxt").textContent=cs.length?"Câu "+(testing()?idx+1:cs[idx].dataset.n)+(testing()?" / "+cs.length:""):"Danh sách";
+ $("dprev").disabled=idx<=0;$("dnext").disabled=idx>=cs.length-1;
+}
+function syncDock(){mark();onScroll()}
+function onScroll(){
+ if(queued)return;queued=true;
+ requestAnimationFrame(()=>{queued=false;
+  const cs=cards(),first=cs[0];
+  $("dock").classList.toggle("show",!!first&&first.getBoundingClientRect().top<innerHeight*.6);
+  if(Date.now()<lock||!cs.length)return;
+  const line=innerHeight*.4;let i=cs.findIndex(c=>c.getBoundingClientRect().bottom>line);
+  i=i<0?cs.length-1:i;if(i!==idx){idx=i;mark()}
+ });
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",onScroll);
+for(const ev of["wheel","touchstart","pointerdown"])addEventListener(ev,e=>{if(!e.target.closest("#dock,#sheet"))lock=0},{passive:true});
+function goCard(i){
+ const cs=cards();if(!cs[i])return;
+ idx=i;lock=Date.now()+1200;cs[i].classList.remove("pre");
+ cs[i].scrollIntoView({behavior:scrollMode()});mark();
+}
+function goQ(n){
+ let c=$("q"+n);if(!c)return;
+ if(c.hidden)setFilter("all");
+ goCard(cards().indexOf(c));
+}
+$("dprev").onclick=()=>goCard(idx-1);
+$("dnext").onclick=()=>goCard(idx+1);
+$("dtop").onclick=()=>{lock=0;scrollTo({top:0,behavior:scrollMode()})};
+$("dpos").onclick=()=>{
+ const t=testing();
+ const items=t?cards().map((c,i)=>{const b=el("button",c.classList.contains("ok")?"ok":c.classList.contains("no")?"no":c.querySelector("input:checked")?"did":"",i+1);b.onclick=()=>{$("sheet").close();goCard(i)};return b})
+  :[...$("grid").children].map(o=>{const b=el("button",o.className,o.dataset.n);b.onclick=()=>{$("sheet").close();goQ(o.dataset.n)};return b});
+ const here=cards()[idx];
+ items.forEach((b,i)=>{if(here&&(t?i===idx:b.textContent===here.dataset.n))b.classList.add("here")});
+ $("stitle").textContent=t?"Bài kiểm tra: 20 câu":$("extitle").textContent;
+ $("sgrid").replaceChildren(...items);$("sheet").showModal();
+};
+$("sclose").onclick=()=>$("sheet").close();
+$("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
+addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||$("sheet").open||$("modal").open)return;
+ const k=e.key.toUpperCase();
+ if(k==="ARROWLEFT"||k==="ARROWRIGHT"){if(e.target.closest(".pic,.tabs"))return;e.preventDefault();goCard(idx+(k==="ARROWLEFT"?-1:1));return}
+ const c=L.includes(k)&&k.length===1?k:"1234".includes(k)&&k.length===1?L[k-1]:null;
+ if(!c)return;
+ const card=cards()[idx];if(!card)return;
+ const r=card.getBoundingClientRect();if(r.top>innerHeight*.7||r.bottom<100)return;
+ const box=card.querySelector('.opts input[value="'+c+'"]');
+ if(box&&!box.disabled)box.click();
+});
+const setLine=l=>{$("tline").style.transform="scaleX("+l/TS+")";$("tbar").classList.toggle("low",l<=60)};
+function paintTheme(){
+ const dark=document.documentElement.dataset.theme==="dark",t=dark?"Chuyển sang nền sáng":"Chuyển sang nền tối";
+ $("theme").setAttribute("aria-label",t);$("theme").title=t;
+ document.querySelector('meta[name="theme-color"]').content=dark?"#0b0d12":"#27272a";
+}
+$("theme").onclick=()=>{const d=document.documentElement.dataset,v=d.theme==="dark"?"light":"dark";d.theme=v;try{localStorage.setItem(KEY+"-theme",v)}catch(e){}paintTheme()};
+paintTheme();
 let armed={};
 function confirmBtn(b,fn){const t=b.textContent;b.onclick=()=>{if(armed[b.id]){clearTimeout(armed[b.id]);delete armed[b.id];b.textContent=t;fn()}else{b.textContent="Bấm lần nữa để xác nhận";armed[b.id]=setTimeout(()=>{delete armed[b.id];b.textContent=t},3000)}}}
 confirmBtn($("rex"),()=>{delete st[cur];save();show(cur)});
@@ -151,14 +565,14 @@ const left=()=>Math.max(0,Math.ceil((T.end-Date.now())/1000));
 const answered=()=>T.items.filter(it=>(T.ans[it.id+"-"+it.n]||"").length).length;
 function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function startTest(){
- clearInterval(tick);$("modal").style.display="none";$("clock").textContent=fmt(TS);$("clock").className="";$("tprog").textContent="";$("tres").replaceChildren();$("tmsg").textContent="";$("tfoot").style.display="none";$("tlist").replaceChildren();TQ=[];
+ clearInterval(tick);closeModal();$("clock").textContent=fmt(TS);$("clock").className="";setLine(TS);$("tprog").textContent="";$("tres").replaceChildren();$("tmsg").textContent="";$("tfoot").style.display="none";$("tlist").replaceChildren();TQ=[];
  const pool=[];META.forEach(m=>Object.keys(m.keyed).forEach(n=>pool.push({id:m.id,n:+n})));
  T={items:shuf(pool).slice(0,TN),ans:{},end:Date.now()+TS*1000,done:false};tsave();await openTest();
 }
 async function openTest(){
  document.body.classList.add("testing");scrollTo(0,0);
  $("tres").replaceChildren();$("tmsg").textContent="";$("tfoot").style.display="none";
- $("tlist").replaceChildren(el("div","box","Đang chuẩn bị đề…"));
+ $("tlist").replaceChildren(el("div","skel"),el("div","skel"));syncDock();
  try{for(const id of new Set(T.items.map(i=>i.id)))await load(id)}catch(e){$("tlist").replaceChildren(el("div","box","Không tải được dữ liệu đề. Kiểm tra kết nối rồi thử lại."));return}
  TQ=T.items.map(it=>({it,q:DE[it.id].find(q=>q.n===it.n)}));
  renderTest();if(T.done)showResult();
@@ -166,24 +580,20 @@ async function openTest(){
  if(!T.done){tick=setInterval(tock,500);tock()}
 }
 function tock(){
- const l=left();$("clock").textContent=fmt(l);$("clock").className=l<=60?"low":"";
+ const l=left();$("clock").textContent=fmt(l);$("clock").className=l<=60?"low":"";setLine(l);
  if(l<=0&&!T.done)finishTest(true);
-}
-function tbody(q,d){
- if(q.t){const tx=el("div","qt");tx.append(el("div","qh",q.t));for(const c of L)tx.append(el("div","qo",c+". "+q.o[c]));d.append(tx)}
- else{const img=el("img");img.src=q.img;const pic=el("div","pic");pic.append(img);img.onclick=()=>pic.classList.toggle("z");d.append(pic,el("div","hint","Chạm vào đề để phóng to hoặc thu nhỏ."))}
 }
 function renderTest(){
  $("tlist").replaceChildren(...TQ.map(({it,q},i)=>{
   const key=it.id+"-"+it.n,d=el("div","q tk");d.id="t"+i;
-  d.append(el("div","sub","Câu "+(i+1)+" / "+TN+(q.k.length>1?" · có nhiều đáp án, hãy chọn đủ":"")));
-  tbody(q,d);
+  const top=qtop("Câu "+(i+1)+" / "+TN,q);d.append(top);
+  body(q,d,top,null);
   const o=el("div","opts"),lab={};
   for(const c of L){const l=el("label"),inp=el("input");inp.type="checkbox";inp.value=c;lab[c]=[l,inp];l.append(inp,document.createTextNode(c));o.append(l);
    inp.checked=(T.ans[key]||"").includes(c);inp.disabled=T.done;
    inp.onchange=()=>{let v=T.ans[key]||"";
     if(q.k.length>1||!inp.checked)v=inp.checked?[...new Set(v+c)].sort().join(""):v.replace(c,"");else v=c;
-    T.ans[key]=v;tsave();for(const x of L)lab[x][1].checked=v.includes(x);prog()}}
+    T.ans[key]=v;tsave();for(const x of L)lab[x][1].checked=v.includes(x);prog();syncDock()}}
   d.append(o);
   if(T.done){
    const v=T.ans[key]||"",ok=v===[...q.k].sort().join("");d.className="q "+(ok?"ok":"no");
@@ -195,29 +605,34 @@ function renderTest(){
    else ex.remove();
   }
   return d}));
- prog();
+ reveal($("tlist"));idx=0;prog();syncDock();
 }
-function prog(){$("tprog").textContent=T.done?"Đã nộp bài":"Đã trả lời "+answered()+" / "+TN+" câu"}
-function ask(txt,yes){$("mtxt").textContent=txt;$("modal").style.display="flex";$("myes").style.display=yes?"":"none";$("mno").textContent=yes?"Không, làm tiếp":"Đã hiểu";$("myes").onclick=()=>{$("modal").style.display="none";yes()}}
-$("mno").onclick=()=>$("modal").style.display="none";
+function prog(){$("tend").hidden=T.done;$("tprog").textContent=T.done?"Đã nộp bài":"Đã trả lời "+answered()+" / "+TN+" câu"}
+function closeModal(){if($("modal").open)$("modal").close()}
+function ask(txt,yes){$("mtxt").textContent=txt;$("myes").style.display=yes?"":"none";$("mno").textContent=yes?"Không, làm tiếp":"Đã hiểu";$("myes").onclick=()=>{closeModal();yes()};$("modal").showModal()}
+$("mno").onclick=closeModal;
 $("tend").onclick=()=>{
  if(T.done)return;
  const a=answered();
  ask("Thời gian còn lại: "+fmt(left())+(a<TN?". Bạn còn "+(TN-a)+" câu chưa trả lời.":"")+" Bạn có chấp nhận kết thúc bài thi?",()=>finishTest(false));
 };
 function finishTest(auto){
- if(T.done)return;T.done=true;T.at=Date.now();T.auto=!!auto;if(auto)T.end=Math.min(T.end,Date.now());tsave();clearInterval(tick);$("modal").style.display="none";showResult();renderTest();scrollTo(0,0);
+ if(T.done)return;T.done=true;T.at=Date.now();T.auto=!!auto;if(auto)T.end=Math.min(T.end,Date.now());tsave();clearInterval(tick);closeModal();showResult();renderTest();scrollTo(0,0);
 }
 function showResult(){const auto=T.auto;
  let ok=0,blank=0;TQ.forEach(({it,q})=>{const v=T.ans[it.id+"-"+it.n]||"";if(!v)blank++;if(v===[...q.k].sort().join(""))ok++});
  const used=Math.max(0,Math.min(TS,TS-Math.ceil((T.end-(T.at||Date.now()))/1000)));
  const r=el("div","box","");r.id="result";
- r.append(el("div","sub",auto?"Hết giờ, bài thi đã được nộp tự động":"Bạn đã nộp bài"),el("div","big","Điểm: "+ok+" / "+TN),
-  el("div","sub",ok+" đúng · "+(TN-ok-blank)+" sai · "+blank+" chưa trả lời · "+(ok/TN*10).toFixed(1).replace(".0","")+" / 10 điểm · thời gian làm bài "+fmt(used)));
- $("tres").replaceChildren(r);$("tmsg").textContent="";$("clock").className="";
+ const ring=el("div","ring");ring.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="val'+(ok?"":" zero")+'" cx="60" cy="60" r="52" pathLength="100"/></svg>';
+ const num=el("div","",ok+"/"+TN);ring.append(num);
+ r.append(el("div","sub",auto?"Hết giờ, bài thi đã được nộp tự động":"Bạn đã nộp bài"),ring,el("div","big","Điểm: "+(ok/TN*10).toFixed(1).replace(".0","")+" / 10"),
+  el("div","sub",ok+" đúng · "+(TN-ok-blank)+" sai · "+blank+" chưa trả lời · thời gian làm bài "+fmt(used)));
+ $("tres").replaceChildren(r);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>ring.querySelector(".val").style.strokeDashoffset=100-ok/TN*100));
+ if(ok>=TN/2)burst(innerWidth/2,innerHeight*.35,140,1.7);$("tmsg").textContent="";$("clock").className="";
  $("tfoot").style.display="";
 }
-function leaveTest(){clearInterval(tick);T=null;try{localStorage.removeItem(TK)}catch(e){}document.body.classList.remove("testing");scrollTo(0,0)}
+function leaveTest(){clearInterval(tick);T=null;try{localStorage.removeItem(TK)}catch(e){}document.body.classList.remove("testing");scrollTo(0,0);idx=0;syncDock()}
 $("tstart").onclick=startTest;$("tagain").onclick=startTest;$("tback").onclick=leaveTest;
 try{const sv=JSON.parse(localStorage.getItem(TK));if(sv&&sv.items&&sv.items.length===TN){T=sv;openTest()}}catch(e){}
 </script></body></html>
